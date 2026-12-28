@@ -22,7 +22,7 @@ npm install
 Copy-Item server/.env.example server/.env
 ```
 
-No `server/.env`, configure `DATABASE_URL` com o pooler de transação (porta `6543`) e `DIRECT_URL` com o pooler de sessão (porta `5432`), conforme os dois exemplos do Supabase. Substitua `PROJECT_REF`, `DB_PASSWORD` e `POOLER_HOST` pelos dados copiados do painel Supabase em ambas as URLs e mantenha `pgbouncer=true` na `DATABASE_URL`. Defina também um `JWT_SECRET` longo e aleatório. Mantenha o arquivo `.env` fora do Git.
+No `server/.env`, configure `DATABASE_URL` com o pooler de transação (porta `6543`) e `DIRECT_URL` com o pooler de sessão (porta `5432`), conforme os dois exemplos do Supabase. Substitua `[YOUR-PASSWORD]` pela senha do banco em ambas as URLs e mantenha `pgbouncer=true` na `DATABASE_URL`. Defina também um `JWT_SECRET` longo e aleatório. Mantenha o arquivo `.env` fora do Git.
 
 Aplique as migrations existentes ao banco Supabase:
 
