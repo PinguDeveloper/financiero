@@ -466,7 +466,7 @@ export function InstallmentsPanel({
           <div className="sm:col-span-2 lg:col-span-1">
             <button
               type="submit"
-              className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all duration-200 hover:bg-blue-500 hover:shadow-accent/35"
+              className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all duration-200 hover:bg-accent/85 hover:shadow-accent/35"
             >
               Criar plano
             </button>

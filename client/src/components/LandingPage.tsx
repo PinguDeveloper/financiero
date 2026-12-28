@@ -245,7 +245,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
         </div>
       </section>
 
-      <footer className="border-t border-surface-border py-10 text-center text-xs text-slate-600">
+      <footer className="border-t border-surface-border py-10 text-center text-xs text-slate-400">
         Atlas Invest · Controle financeiro
       </footer>
     </div>

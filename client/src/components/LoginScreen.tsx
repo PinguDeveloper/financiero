@@ -271,7 +271,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
             type="submit"
             disabled={busy}
             whileTap={{ scale: 0.98 }}
-            className="rounded-xl bg-accent py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-blue-500 disabled:opacity-50"
+            className="rounded-xl bg-accent py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/85 disabled:opacity-50"
           >
             {busy
               ? "Aguarde…"
@@ -305,7 +305,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
               >
                 Esqueci a senha
               </button>
-              <span className="mx-2 text-slate-600">·</span>
+              <span className="mx-2 text-slate-400">·</span>
               Novo?{" "}
               <button
                 type="button"

@@ -62,7 +62,7 @@ export function SubscriptionPanel({
         <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-slate-500">
           Sua assinatura
         </h2>
-        <p className="mt-1 text-xs text-slate-600">Conta: {email}</p>
+        <p className="mt-1 text-xs text-slate-400">Conta: {email}</p>
       </div>
 
       <motion.div
@@ -148,7 +148,7 @@ export function SubscriptionPanel({
         </div>
       ) : null}
 
-      <p className="text-xs text-slate-600">
+      <p className="text-xs text-slate-400">
         Pagamento via PIX. Após confirmar, use o código de liberação na aba Assinatura.
       </p>
     </div>

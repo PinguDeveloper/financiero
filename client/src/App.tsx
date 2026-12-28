@@ -153,7 +153,7 @@ function FinanceShell() {
           <p className="text-sm font-medium uppercase tracking-widest text-accent">
             Painel pessoal
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Controle financeiro
           </h1>
           <p className="mt-2 max-w-xl text-slate-500">
@@ -169,7 +169,7 @@ function FinanceShell() {
               <select
                 value={effectiveMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="min-w-[200px] rounded-xl border border-surface-border bg-white px-4 py-3 text-slate-800 outline-none ring-accent/20 transition hover:border-slate-300 focus:ring-2"
+                className="min-w-[200px] rounded-xl border border-surface-border bg-surface-raised px-4 py-3 text-slate-100 outline-none ring-accent/20 transition hover:border-slate-300 focus:ring-2"
               >
                 {months.map((ym) => (
                   <option key={ym} value={ym}>
@@ -200,7 +200,7 @@ function FinanceShell() {
             className={`shrink-0 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${
               tab === id
                 ? "bg-accent text-white shadow-md shadow-accent/20"
-                : "border border-surface-border bg-white text-slate-500 hover:border-slate-300 hover:text-slate-800"
+                : "border border-surface-border bg-surface-raised text-slate-300 hover:border-slate-500 hover:text-white"
             }`}
           >
             {TAB_LABEL[id]}

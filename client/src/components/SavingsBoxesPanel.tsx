@@ -116,7 +116,7 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) 
         />
         <button
           type="submit"
-          className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500"
+          className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/85"
         >
           Criar caixinha
         </button>

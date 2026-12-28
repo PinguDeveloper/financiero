@@ -335,7 +335,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-blue-500 active:scale-[0.98]"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/85 active:scale-[0.98]"
         >
           <span className="text-lg leading-none">+</span>
           Adicionar lançamento
@@ -442,7 +442,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
               >
                 {portfolio.pnlPct != null ? formatPct(portfolio.pnlPct) : "—"}
               </p>
-              <p className={`mt-1 text-xs tabular-nums ${portfolio.hasQuotes ? "text-slate-400" : "text-slate-600"}`}>
+              <p className={`mt-1 text-xs tabular-nums ${portfolio.hasQuotes ? "text-slate-400" : "text-slate-400"}`}>
                 {portfolio.hasQuotes ? formatBRL(portfolio.pnl) : "Atualize cotações"}
               </p>
             </div>
@@ -457,7 +457,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                   ? `${formatPct(portfolio.pnlPct)} ${portfolio.pnlPct >= 0 ? "↗" : "↘"}`
                   : "—"}
               </p>
-              <p className="mt-1 text-[10px] text-slate-600">Sobre custo da posição aberta</p>
+              <p className="mt-1 text-[10px] text-slate-400">Sobre custo da posição aberta</p>
             </div>
           </div>
         </article>

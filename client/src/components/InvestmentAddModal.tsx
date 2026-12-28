@@ -21,14 +21,14 @@ function TickerThumb({
       <img
         src={url}
         alt=""
-        className={`${s} shrink-0 rounded-lg border border-zinc-200 bg-white object-contain`}
+        className={`${s} shrink-0 rounded-lg border border-surface-border bg-white object-contain`}
       />
     );
   }
   const u = ticker.trim().toUpperCase();
   return (
     <div
-      className={`flex ${s} shrink-0 items-center justify-center rounded-lg border border-zinc-300 bg-zinc-100 font-mono font-bold text-zinc-500`}
+      className={`flex ${s} shrink-0 items-center justify-center rounded-lg border border-surface-border bg-slate-700/50 font-mono font-bold text-slate-400`}
     >
       {u.slice(0, 2) || "?"}
     </div>
@@ -293,8 +293,8 @@ export function InvestmentAddModal({
   const dataLabel = side === "compra" ? "Data da compra" : "Data da venda";
 
   const field =
-    "mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 shadow-sm outline-none ring-zinc-400/30 focus:border-zinc-500 focus:ring-2";
-  const label = "block text-xs font-medium uppercase tracking-wide text-zinc-500";
+    "mt-1.5 w-full rounded-lg border border-surface-border bg-surface px-3 py-2.5 text-white shadow-sm outline-none ring-zinc-400/30 focus:border-zinc-500 focus:ring-2";
+  const label = "block text-xs font-medium uppercase tracking-wide text-slate-400";
 
   return (
     <div
@@ -302,20 +302,20 @@ export function InvestmentAddModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-xl border border-zinc-200 bg-white text-zinc-900 shadow-2xl"
+        className="w-full max-w-lg rounded-xl border border-surface-border bg-surface-raised text-slate-100 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="investment-modal-title"
       >
-        <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4">
-          <h2 id="investment-modal-title" className="text-lg font-semibold tracking-tight text-zinc-900">
+        <div className="flex items-center justify-between border-b border-surface-border px-6 py-4">
+          <h2 id="investment-modal-title" className="text-lg font-semibold tracking-tight text-white">
             Adicionar lançamento
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+            className="rounded-lg p-2 text-slate-400 hover:bg-slate-700/50 hover:text-white"
             aria-label="Fechar"
           >
             <span className="text-xl leading-none">×</span>
@@ -323,7 +323,7 @@ export function InvestmentAddModal({
         </div>
 
         <form onSubmit={handleSubmit} className="px-6 py-5">
-          <div className="mb-5 flex rounded-lg border border-zinc-200 bg-zinc-50 p-1">
+          <div className="mb-5 flex rounded-lg border border-surface-border bg-surface p-1">
             <button
               type="button"
               onClick={() => {
@@ -331,7 +331,7 @@ export function InvestmentAddModal({
                 setTickerSuggestOpen(false);
               }}
               className={`flex-1 rounded-md py-2 text-sm font-semibold transition ${
-                flow === FLOW_NEGOCIO ? "bg-white text-zinc-900 shadow-sm" : "text-zinc-500 hover:text-zinc-800"
+                flow === FLOW_NEGOCIO ? "bg-surface-raised text-white shadow-sm" : "text-slate-400 hover:text-slate-100"
               }`}
             >
               Compra / venda
@@ -343,7 +343,7 @@ export function InvestmentAddModal({
                 setTickerSuggestOpen(false);
               }}
               className={`flex-1 rounded-md py-2 text-sm font-semibold transition ${
-                flow === FLOW_OUTROS ? "bg-white text-zinc-900 shadow-sm" : "text-zinc-500 hover:text-zinc-800"
+                flow === FLOW_OUTROS ? "bg-surface-raised text-white shadow-sm" : "text-slate-400 hover:text-slate-100"
               }`}
             >
               Provento / ajuste
@@ -358,8 +358,8 @@ export function InvestmentAddModal({
                   onClick={() => setSide("compra")}
                   className={`flex flex-1 items-center justify-center gap-2 rounded-lg border-2 py-3 text-sm font-semibold transition ${
                     side === "compra"
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-800"
-                      : "border-zinc-200 bg-white text-zinc-500 hover:border-emerald-300"
+                      ? "border-emerald-500 bg-emerald-500/10 text-emerald-300"
+                      : "border-surface-border bg-surface text-slate-400 hover:border-emerald-300"
                   }`}
                 >
                   <span className="text-base">↓</span> Compra
@@ -369,8 +369,8 @@ export function InvestmentAddModal({
                   onClick={() => setSide("venda")}
                   className={`flex flex-1 items-center justify-center gap-2 rounded-lg border-2 py-3 text-sm font-semibold transition ${
                     side === "venda"
-                      ? "border-red-400 bg-red-50 text-red-900"
-                      : "border-zinc-200 bg-white text-zinc-500 hover:border-red-200"
+                      ? "border-red-400 bg-red-500/10 text-red-200"
+                      : "border-surface-border bg-surface text-slate-400 hover:border-red-200"
                   }`}
                 >
                   <span className="text-base">↑</span> Venda
@@ -431,14 +431,14 @@ export function InvestmentAddModal({
                     <ul
                       id="ticker-suggest-list-negocio"
                       role="listbox"
-                      className="absolute left-0 right-0 top-full z-20 mt-2 max-h-52 overflow-auto rounded-xl border border-zinc-200/90 bg-white/95 py-1 shadow-2xl shadow-zinc-900/10 ring-1 ring-zinc-200/80 backdrop-blur-sm"
+                      className="absolute left-0 right-0 top-full z-20 mt-2 max-h-52 overflow-auto rounded-xl border border-surface-border bg-surface-raised py-1 shadow-2xl shadow-zinc-900/10 ring-1 ring-surface-border backdrop-blur-sm"
                       onMouseDown={(e) => e.preventDefault()}
                     >
                       {tickerSuggestions.map((t) => (
                         <li key={t} role="option">
                           <button
                             type="button"
-                            className="flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm text-zinc-800 hover:bg-zinc-100"
+                            className="flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm text-slate-100 hover:bg-slate-700/50"
                             onClick={() => pickTicker(t)}
                           >
                             <TickerThumb ticker={t} url={logoCache[t]} small />
@@ -448,7 +448,7 @@ export function InvestmentAddModal({
                       ))}
                     </ul>
                   ) : tickerSuggestOpen && assetName.trim().length > 0 && tickerSuggestions.length === 0 ? (
-                    <p className="absolute left-0 right-0 top-full z-20 mt-2 rounded-xl border border-zinc-200/90 bg-white/95 px-3 py-2 text-xs text-zinc-500 shadow-lg ring-1 ring-zinc-200/80">
+                    <p className="absolute left-0 right-0 top-full z-20 mt-2 rounded-xl border border-surface-border bg-surface-raised px-3 py-2 text-xs text-slate-400 shadow-lg ring-1 ring-surface-border">
                       Nenhum ticker nesta classe para o texto digitado. Informe o código completo ou troque o
                       tipo de ativo.
                     </p>
@@ -506,15 +506,15 @@ export function InvestmentAddModal({
                 </div>
               </div>
 
-              <div className="mt-5 rounded-lg bg-zinc-100 px-4 py-3">
+              <div className="mt-5 rounded-lg bg-slate-700/50 px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-medium text-zinc-600">Valor total</span>
-                  <span className="text-lg font-bold tabular-nums text-zinc-900">
+                  <span className="text-sm font-medium text-slate-300">Valor total</span>
+                  <span className="text-lg font-bold tabular-nums text-white">
                     {totalNegocio != null ? formatBRL(totalNegocio) : "—"}
                   </span>
                 </div>
                 {contaResumo && totalNegocio != null ? (
-                  <p className="mt-2 text-xs text-zinc-500">
+                  <p className="mt-2 text-xs text-slate-400">
                     {contaResumo}
                     {totalNegocio != null ? ` → ${formatBRL(totalNegocio)}` : ""}
                   </p>
@@ -591,14 +591,14 @@ export function InvestmentAddModal({
                   <ul
                     id="ticker-suggest-list-outros"
                     role="listbox"
-                    className="absolute left-0 right-0 top-full z-20 mt-2 max-h-52 overflow-auto rounded-xl border border-zinc-200/90 bg-white/95 py-1 shadow-2xl shadow-zinc-900/10 ring-1 ring-zinc-200/80 backdrop-blur-sm"
+                    className="absolute left-0 right-0 top-full z-20 mt-2 max-h-52 overflow-auto rounded-xl border border-surface-border bg-surface-raised py-1 shadow-2xl shadow-zinc-900/10 ring-1 ring-surface-border backdrop-blur-sm"
                     onMouseDown={(e) => e.preventDefault()}
                   >
                     {tickerSuggestions.map((t) => (
                       <li key={t} role="option">
                         <button
                           type="button"
-                          className="flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm text-zinc-800 hover:bg-zinc-100"
+                          className="flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm text-slate-100 hover:bg-slate-700/50"
                           onClick={() => pickTicker(t)}
                         >
                           <TickerThumb ticker={t} url={logoCache[t]} small />
@@ -611,7 +611,7 @@ export function InvestmentAddModal({
                   assetName.trim().length > 0 &&
                   assetType !== "Outros" &&
                   tickerSuggestions.length === 0 ? (
-                  <p className="absolute left-0 right-0 top-full z-20 mt-2 rounded-xl border border-zinc-200/90 bg-white/95 px-3 py-2 text-xs text-zinc-500 shadow-lg ring-1 ring-zinc-200/80">
+                  <p className="absolute left-0 right-0 top-full z-20 mt-2 rounded-xl border border-surface-border bg-surface-raised px-3 py-2 text-xs text-slate-400 shadow-lg ring-1 ring-surface-border">
                     Nenhum ticker nesta classe. Digite o código completo ou altere o tipo.
                   </p>
                 ) : null}
@@ -655,23 +655,23 @@ export function InvestmentAddModal({
           )}
 
           {err && (
-            <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+            <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
               {err}
             </p>
           )}
 
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-zinc-100 pt-5">
+          <div className="mt-6 flex items-center justify-between gap-3 border-t border-surface-border pt-5">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-2 py-2 text-sm font-medium text-zinc-600 hover:text-zinc-900"
+              className="rounded-lg px-2 py-2 text-sm font-medium text-slate-300 hover:text-white"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-zinc-800 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-accent/90 disabled:opacity-50"
             >
               <span className="text-lg leading-none">+</span>
               {busy ? "Salvando…" : "Adicionar lançamento"}

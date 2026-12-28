@@ -9,16 +9,16 @@ export default {
       },
       colors: {
         surface: {
-          DEFAULT: "#ffffff",
-          raised: "#f8f9fb",
-          border: "#e2e8f0",
+          DEFAULT: "#0f1422",
+          raised: "#171e30",
+          border: "#29334a",
         },
         accent: {
-          DEFAULT: "#2563eb",
-          muted: "#93c5fd",
+          DEFAULT: "#6d5ce8",
+          muted: "#a99cff",
         },
-        income: "#059669",
-        expense: "#dc2626",
+        income: "#34d399",
+        expense: "#f87171",
       },
       keyframes: {
         "fade-in": {

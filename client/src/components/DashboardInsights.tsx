@@ -115,7 +115,7 @@ export function DashboardInsights({
           </p>
           <p className="mt-3 border-t border-surface-border pt-3 text-xs text-slate-500">
             Saídas no mês: <span className="text-expense">{formatBRL(monthSummary.expense)}</span>
-            <span className="mx-1 text-slate-600">·</span>
+            <span className="mx-1 text-slate-400">·</span>
             <span className="text-slate-400">vs. {formatBRL(prev.expense)}</span>{" "}
             <Delta cur={monthSummary.expense} prev={prev.expense} inverse />
           </p>

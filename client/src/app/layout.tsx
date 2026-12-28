@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Atlas Invest",
-    statusBarStyle: "default",
+    statusBarStyle: "black",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#0f1422",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };

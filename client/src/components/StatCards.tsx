@@ -17,7 +17,7 @@ export function StatCards({ income, expense, balance, highlightBalance, sectionL
   return (
     <div className="space-y-3">
       {sectionLabel ? (
-        <p className="text-xs font-medium uppercase tracking-widest text-slate-600">{sectionLabel}</p>
+        <p className="text-xs font-medium uppercase tracking-widest text-slate-400">{sectionLabel}</p>
       ) : null}
       <div
         className={`grid gap-5 ${highlightBalance ? "lg:grid-cols-[1fr_1fr_1.15fr]" : "sm:grid-cols-3"}`}
@@ -27,14 +27,14 @@ export function StatCards({ income, expense, balance, highlightBalance, sectionL
           <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-income sm:text-3xl tabular-nums">
             <AnimatedNumber value={income} formatter={formatBRL} />
           </p>
-          <p className="mt-2 text-xs text-slate-600">Receitas no período</p>
+          <p className="mt-2 text-xs text-slate-400">Receitas no período</p>
         </article>
         <article className={`${cardBase} border-surface-border hover:border-slate-600/50`}>
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Saídas</p>
           <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-expense sm:text-3xl tabular-nums">
             <AnimatedNumber value={expense} formatter={formatBRL} />
           </p>
-          <p className="mt-2 text-xs text-slate-600">Despesas no período</p>
+          <p className="mt-2 text-xs text-slate-400">Despesas no período</p>
         </article>
         <article
           className={`${cardBase} border-surface-border ${
@@ -44,7 +44,7 @@ export function StatCards({ income, expense, balance, highlightBalance, sectionL
           }`}
         >
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Saldo</p>
-          <p className="mt-1 text-[11px] text-slate-600">Entradas − saídas</p>
+          <p className="mt-1 text-[11px] text-slate-400">Entradas − saídas</p>
           <p
             className={`mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl tabular-nums ${
               balance >= 0 ? "text-income" : "text-expense"
