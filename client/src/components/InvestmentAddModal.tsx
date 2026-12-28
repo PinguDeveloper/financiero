@@ -5,6 +5,8 @@ import * as api from "../lib/api";
 import { parseDecimalBR, roundMoney } from "../lib/parseDecimal";
 import { mergeTickerSuggestions } from "../data/b3TickerCatalog";
 import { DateInputBR } from "./DateInputBR";
+import { PriceCeilingCard } from "./PriceCeilingCard";
+import { createPortal } from "react-dom";
 
 function TickerThumb({
   ticker,
@@ -296,9 +298,9 @@ export function InvestmentAddModal({
     "mt-1.5 w-full rounded-lg border border-surface-border bg-surface px-3 py-2.5 text-white shadow-sm outline-none ring-zinc-400/30 focus:border-zinc-500 focus:ring-2";
   const label = "block text-xs font-medium uppercase tracking-wide text-slate-400";
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-8 sm:pt-14"
+      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-8 sm:pt-14"
       onClick={onClose}
     >
       <div
@@ -506,6 +508,10 @@ export function InvestmentAddModal({
                 </div>
               </div>
 
+              {(assetType === "Ações" || assetType === "FIIs") && negocioTickerKey.length >= 5 ? (
+                <PriceCeilingCard ticker={negocioTickerKey} isFii={assetType === "FIIs"} />
+              ) : null}
+
               <div className="mt-5 rounded-lg bg-slate-700/50 px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-slate-300">Valor total</span>
@@ -679,6 +685,7 @@ export function InvestmentAddModal({
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
