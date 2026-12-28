@@ -6,7 +6,7 @@ services:
     name: controle-financeiro-api
     runtime: node
     rootDir: server
-    buildCommand: cd .. && npm install --include=dev && SKIP_ASSET_STATIC_PAGES=1 npm run build:hostinger -w client && cd server && npx prisma generate && npm run db:migrate && npm run build
+    buildCommand: cd .. && npm install --include=dev && SKIP_ASSET_STATIC_PAGES=1 npm run build:hostinger -w client && cd server && node scripts/ensure-prisma-client.mjs && npx prisma generate && npm run db:migrate && npm run build
     startCommand: npm start
     healthCheckPath: /health
     envVars:

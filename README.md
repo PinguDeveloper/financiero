@@ -2,7 +2,7 @@
 
 Monorepo com **front** em `client/` (Next.js + React + Tailwind + PWA) e **API** em `server/` (Express + Prisma + **PostgreSQL**).
 
-O banco local sobe com **Docker** (`docker-compose.yml` na raiz). Para desenvolvimento rápido sem Docker, ainda é possível voltar o `provider` no Prisma para `sqlite` e usar `DATABASE_URL=file:./prisma/dev.db` (legado).
+O banco é o **PostgreSQL do Supabase**. A API acessa o banco diretamente pelo Prisma; não é necessário usar o Supabase JS nem colocar chaves do Supabase no front.
 
 **Deploy (Vercel + Render):** veja o passo a passo em [`docs/DEPLOY-VERCEL-RENDER.md`](docs/DEPLOY-VERCEL-RENDER.md). O front usa `client/vercel.json`; há um exemplo de `render.yaml` na raiz para a API.
 
@@ -14,24 +14,23 @@ O banco local sobe com **Docker** (`docker-compose.yml` na raiz). Para desenvolv
 npm install
 ```
 
-2. Copie variáveis da API (se ainda não existir):
+2. Crie um projeto no [Supabase](https://supabase.com/) e abra **Connect** no painel. Copie do painel as URIs do pooler de transação (porta `6543`) e do pooler de sessão (porta `5432`). Não use a chave `anon` como senha.
 
-```bash
-copy server\.env.example server\.env
+3. Copie as variáveis da API e configure a conexão:
+
+```powershell
+Copy-Item server/.env.example server/.env
 ```
 
-Ajuste `JWT_SECRET` em `server/.env`. O exemplo já aponta para o **Postgres** do Docker (`finance` / `finance` / `controle_financeiro` na porta `5432`).
+No `server/.env`, configure `DATABASE_URL` com o pooler de transação (porta `6543`) e `DIRECT_URL` com o pooler de sessão (porta `5432`), conforme os dois exemplos do Supabase. Substitua `PROJECT_REF`, `DB_PASSWORD` e `POOLER_HOST` pelos dados copiados do painel Supabase em ambas as URLs e mantenha `pgbouncer=true` na `DATABASE_URL`. Defina também um `JWT_SECRET` longo e aleatório. Mantenha o arquivo `.env` fora do Git.
 
-3. Suba o PostgreSQL e aplique o schema:
+Aplique as migrations existentes ao banco Supabase:
 
 ```bash
-npm run docker:db
 npm run db:migrate
 ```
 
-Na primeira vez, aguarde o healthcheck do Postgres (alguns segundos) antes do `db:migrate`.
-
-**Sem Docker:** use um Postgres gerenciado ou local, defina `DATABASE_URL` e rode `npm run db:migrate`. Alternativa legada: SQLite — veja comentários em `server/.env.example` e troque `provider` em `server/prisma/schema.prisma` para `sqlite`.
+Use um projeto Supabase novo/vazio para essa primeira aplicação. `migrate deploy` cria as tabelas do app; não use `db:push` como substituto das migrations.
 
 4. Suba **API + interface** (recomendado — a API sobe primeiro e o Next espera o `/health`):
 
@@ -74,7 +73,7 @@ Variáveis importantes em produção:
 |----------|-----------|
 | `JWT_SECRET` | Chave forte para assinar o cookie de sessão |
 | `CLIENT_ORIGIN` | URL exata do front (CORS + cookies); se tudo no mesmo domínio, use essa URL |
-| `DATABASE_URL` | **PostgreSQL** em dev: ver `server/.env.example`. Em produção: URL do provedor (`postgresql://USER:PASS@HOST:5432/DB?schema=public`). |
+| `DATABASE_URL` | **PostgreSQL** em dev: ver `server/.env.example`. No Supabase: `DATABASE_URL` usa o transaction pooler (6543, `pgbouncer=true`); `DIRECT_URL` usa o session pooler (5432). Configure ambas como segredos na API. |
 | `BRAPI_TOKEN` | Opcional, para cotações B3 via brapi.dev |
 | `PORT` | Porta da API (padrão 4000) |
 

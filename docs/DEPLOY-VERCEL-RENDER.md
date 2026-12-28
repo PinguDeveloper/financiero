@@ -25,21 +25,17 @@ O repositório está em **`client/`** (Next.js/PWA) e **`server/`** (Node/Expres
 4. **Limitação Hostinger estática**
    - `/ativos/PETR4` só existe se o ticker foi pré-gerado no build (catálogo B3). Qualquer ticker funciona pela aba **Ativos** no app e pela API no Render.
 
-## 1. Banco de dados (Render)
+## 1. Banco de dados (Supabase)
 
-No plano gratuito do Render, arquivos **SQLite** não são persistentes entre reinícios. Este projeto usa **PostgreSQL** por padrão (Prisma `provider = "postgresql"` em `server/prisma/schema.prisma`).
+O projeto usa PostgreSQL gerenciado no Supabase. Crie um projeto novo e em **Connect** copie as URIs do pooler de transação (porta `6543`) para `DATABASE_URL` e do pooler de sessão (porta `5432`) para `DIRECT_URL`. Use a senha do banco, não a chave `anon`/`service_role`. A API conecta com Prisma no servidor; as credenciais ficam somente nas variáveis do serviço da API.
 
-1. Crie um banco **PostgreSQL** no Render (Add-on ou serviço Postgres) e copie a `DATABASE_URL` interna (host interno) para a variável de ambiente da API.
+Aplique as migrations versionadas durante o build/deploy:
 
-2. No deploy da API, use migrações versionadas (recomendado):
+```bash
+npx prisma migrate deploy
+```
 
-   ```bash
-   npx prisma migrate deploy
-   ```
-
-   O `package.json` do servidor já inclui `npm run db:migrate` (= `prisma migrate deploy`). Inclua no **Build Command**, por exemplo: `npm install && npx prisma generate && npm run db:migrate && npm run build`.
-
-   Alternativa apenas para protótipo: `npx prisma db push` (sem histórico de migração).
+A primeira execução deve apontar para um banco vazio. Não aplique `db push` em vez das migrations.
 
 ## 2. API no Render
 
@@ -54,7 +50,8 @@ No plano gratuito do Render, arquivos **SQLite** não são persistentes entre re
 | Nome | Exemplo / observação |
 |------|----------------------|
 | `NODE_ENV` | `production` |
-| `DATABASE_URL` | URL do Postgres (Render fornece) |
+| `DATABASE_URL` | URI do Supabase transaction pooler (porta `6543`, `pgbouncer=true`) |
+| `DIRECT_URL` | URI do Supabase session pooler (porta `5432`, `sslmode=require`) |
 | `JWT_SECRET` | String longa e aleatória |
 | `CLIENT_ORIGIN` | `https://seu-app.vercel.app` — pode listar várias separadas por vírgula: `https://app.vercel.app,http://localhost:5180` |
 | `ALLOW_VERCEL_PREVIEWS` | Opcional: `1` para aceitar qualquer subdomínio `*.vercel.app` (útil para PR previews) |
