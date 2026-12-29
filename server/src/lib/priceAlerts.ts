@@ -31,7 +31,7 @@ export async function checkPriceAlerts(): Promise<number> {
         let delivered = false;
         for (const s of a.user.pushSubscriptions) {
           try {
-            await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload);
+            await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { urgency: "high", TTL: 86400 });
             delivered = true;
           } catch (err) {
             const code = (err as { statusCode?: number }).statusCode;
