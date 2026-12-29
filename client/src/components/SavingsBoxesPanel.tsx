@@ -1,3 +1,4 @@
+import { parseDecimalBR } from "../lib/parseDecimal";
 import { maskMoney } from "../lib/masks";
 import { FormEvent, useState } from "react";
 import type { SavingsBox } from "../types";
@@ -12,7 +13,7 @@ interface Props {
 }
 
 function parseAmount(raw: string): number | null {
-  const n = Number.parseFloat(raw.replace(",", ".").trim());
+  const n = parseDecimalBR(raw) ?? Number.NaN;
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
 }
 

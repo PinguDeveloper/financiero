@@ -1,3 +1,4 @@
+import { parseDecimalBR } from "../lib/parseDecimal";
 import { maskMoney } from "../lib/masks";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import type { InstallmentPlan } from "../types";
@@ -296,8 +297,7 @@ export function InstallmentsPanel({
   async function handleCreate(e: FormEvent) {
     e.preventDefault();
     const total = Number.parseInt(totalStr, 10);
-    const normalized = amountStr.replace(",", ".").trim();
-    const installmentAmount = Number.parseFloat(normalized);
+    const installmentAmount = parseDecimalBR(amountStr) ?? Number.NaN;
     if (!Number.isInteger(total) || total < 2 || total > 240) return;
     if (!Number.isFinite(installmentAmount) || installmentAmount <= 0) return;
     try {

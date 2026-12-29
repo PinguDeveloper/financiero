@@ -1,5 +1,7 @@
 import { maskMoney, maskTicker } from "../lib/masks";
 import { useEffect, useState } from "react";
+import { allCatalogTickers } from "../data/b3TickerCatalog";
+import { TickerChart } from "./TickerChart";
 import { request } from "../lib/api";
 import { formatBRL } from "../lib/format";
 import { parseDecimalBR } from "../lib/parseDecimal";
@@ -69,7 +71,7 @@ export function PriceAlertsCard() {
         </button>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <input aria-label="Ticker" placeholder="PSSA3" value={ticker} onChange={(e) => setTicker(maskTicker(e.target.value))} className={`${field} w-28`} />
+        <input aria-label="Ticker" list="tickers-alerta" autoComplete="off" placeholder="PSSA3" value={ticker} onChange={(e) => setTicker(maskTicker(e.target.value))} className={`${field} w-28`} />
         <select aria-label="Condição" value={direction} onChange={(e) => setDirection(e.target.value as Alert["direction"])} className={field}>
           <option value="below">cair até</option>
           <option value="above">subir até</option>
@@ -77,6 +79,12 @@ export function PriceAlertsCard() {
         <input aria-label="Preço alvo" placeholder="Preço alvo (R$)" inputMode="decimal" value={target} onChange={(e) => setTarget(maskMoney(e.target.value))} className={`${field} w-40`} />
         <button type="button" onClick={create} className="rounded-lg bg-accent px-4 py-2 font-medium text-white">Criar alerta</button>
       </div>
+      <datalist id="tickers-alerta">
+        {allCatalogTickers().map((t) => (
+          <option key={t} value={t} />
+        ))}
+      </datalist>
+      {ticker.length >= 5 ? <TickerChart ticker={ticker} target={parseDecimalBR(target)} /> : null}
       {message ? <p className="mt-3">{message}</p> : null}
       <ul className="mt-3 divide-y divide-surface-border">
         {alerts.map((a) => (

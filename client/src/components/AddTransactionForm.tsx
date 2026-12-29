@@ -1,3 +1,4 @@
+import { parseDecimalBR } from "../lib/parseDecimal";
 import { maskMoney } from "../lib/masks";
 import { FormEvent, useState } from "react";
 import type { TransactionType } from "../types";
@@ -19,19 +20,18 @@ function todayISO() {
 }
 
 export function AddTransactionForm({ categories, onAdd }: Props) {
-  const [type, setType] = useState<TransactionType>("expense");
+  const [type, setType] = useState<TransactionType>("income");
   const [amount, setAmount] = useState("");
   const [description, setDescription] = useState("");
-  const [category, setCategory] = useState(categories.expense[0] ?? "Outros");
+  const [category, setCategory] = useState(categories.income[0] ?? "Outros");
   const [date, setDate] = useState(todayISO);
 
   const cats = type === "income" ? categories.income : categories.expense;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const normalized = amount.replace(",", ".").trim();
-    const n = Number.parseFloat(normalized);
-    if (!Number.isFinite(n) || n <= 0) return;
+    const n = parseDecimalBR(amount);
+    if (n == null || n <= 0) return;
     try {
       await onAdd({
         type,
@@ -51,8 +51,8 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
   return (
     <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-5">
       <h2 className="font-display text-lg font-semibold text-ink">Novo lançamento</h2>
-      <form onSubmit={handleSubmit} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-        <div className="sm:col-span-2 lg:col-span-2">
+      <form onSubmit={handleSubmit} className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-12 xl:items-end">
+        <div className="sm:col-span-2 xl:col-span-2">
           <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
             Tipo
           </label>
@@ -87,7 +87,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             </button>
           </div>
         </div>
-        <div className="lg:col-span-2">
+        <div className="xl:col-span-2">
           <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
             Valor (R$)
           </label>
@@ -100,7 +100,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           />
         </div>
-        <div className="lg:col-span-3">
+        <div className="xl:col-span-3">
           <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
             Descrição
           </label>
@@ -111,7 +111,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           />
         </div>
-        <div className="lg:col-span-2">
+        <div className="xl:col-span-2">
           <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
             Categoria
           </label>
@@ -127,7 +127,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             ))}
           </select>
         </div>
-        <div className="lg:col-span-2">
+        <div className="xl:col-span-2">
           <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
             Data
           </label>
@@ -138,7 +138,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           />
         </div>
-        <div className="sm:col-span-2 lg:col-span-1">
+        <div className="sm:col-span-2 xl:col-span-1">
           <button
             type="submit"
             className="w-full rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition hover:bg-accent/85"
