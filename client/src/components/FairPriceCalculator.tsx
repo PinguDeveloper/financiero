@@ -9,7 +9,7 @@ type Key = keyof typeof EMPTY;
 
 const FIELDS: [Key, string][] = [
   ["price", "Preço atual (R$)"],
-  ["dps", "Dividendos + JCP por ação em 12 meses (R$)"],
+  ["dps", "Média anual de dividendos + JCP dos últimos 3 anos (R$)"],
   ["yield", "Dividend yield mínimo (%)"],
   ["lpa", "LPA (R$)"],
   ["vpa", "VPA (R$)"],
@@ -30,15 +30,18 @@ export function FairPriceCalculator() {
     const id = window.setTimeout(async () => {
       setMessage("Buscando dados…");
       try {
-        const res = await fetch(`${apiBase()}/api/public/assets/${encodeURIComponent(ticker)}?range=1y`, { signal: ctrl.signal });
+        const res = await fetch(`${apiBase()}/api/public/assets/${encodeURIComponent(ticker)}?range=5y`, { signal: ctrl.signal });
         if (!res.ok) throw new Error();
         const a = (await res.json()) as AssetAnalysis;
         const get = (key: string) => a.indicators.find((i) => i.key === key)?.value ?? null;
         const pl = get("pe");
         const pvp = get("pvp");
-        const yearAgo = new Date();
-        yearAgo.setFullYear(yearAgo.getFullYear() - 1);
-        const dps = a.dividends.filter((d) => new Date(d.date) > yearAgo).reduce((s, d) => s + d.amount, 0);
+       const threeYearsAgo = new Date();
+threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
+
+const dps = a.dividends
+  .filter((d) => new Date(d.date) >= threeYearsAgo)
+  .reduce((s, d) => s + d.amount, 0) / 3;
         setForm((f) => ({
           ...f,
           price: toText(a.price),
