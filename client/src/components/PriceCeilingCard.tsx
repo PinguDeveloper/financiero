@@ -18,7 +18,7 @@ export function PriceCeilingCard({ ticker, isFii }: { ticker: string; isFii: boo
     setStatus("loading");
     const id = window.setTimeout(async () => {
       try {
-        const res = await fetch(`${apiBase()}/api/public/assets/${encodeURIComponent(ticker)}?range=max`, { signal: ctrl.signal });
+        const res = await fetch(`${apiBase()}/api/public/assets/${encodeURIComponent(ticker)}?range=5y`, { signal: ctrl.signal });
         if (!res.ok) throw new Error();
         setAsset((await res.json()) as AssetAnalysis);
         setStatus("ok");
