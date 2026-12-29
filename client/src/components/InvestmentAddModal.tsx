@@ -1,3 +1,4 @@
+import { maskMoney, maskQuantity } from "../lib/masks";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { InvestmentEntry, InvestmentKind } from "../types";
 import { formatBRL } from "../lib/format";
@@ -295,7 +296,7 @@ export function InvestmentAddModal({
   const dataLabel = side === "compra" ? "Data da compra" : "Data da venda";
 
   const field =
-    "mt-1.5 w-full rounded-lg border border-surface-border bg-surface px-3 py-2.5 text-white shadow-sm outline-none ring-zinc-400/30 focus:border-zinc-500 focus:ring-2";
+    "mt-1.5 w-full rounded-lg border border-surface-border bg-surface px-3 py-2.5 text-ink shadow-sm outline-none ring-zinc-400/30 focus:border-zinc-500 focus:ring-2";
   const label = "block text-xs font-medium uppercase tracking-wide text-slate-400";
 
   return createPortal(
@@ -311,13 +312,13 @@ export function InvestmentAddModal({
         aria-labelledby="investment-modal-title"
       >
         <div className="flex items-center justify-between border-b border-surface-border px-6 py-4">
-          <h2 id="investment-modal-title" className="text-lg font-semibold tracking-tight text-white">
+          <h2 id="investment-modal-title" className="text-lg font-semibold tracking-tight text-ink">
             Adicionar lançamento
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-700/50 hover:text-white"
+            className="rounded-lg p-2 text-slate-400 hover:bg-slate-700/50 hover:text-ink"
             aria-label="Fechar"
           >
             <span className="text-xl leading-none">×</span>
@@ -333,7 +334,7 @@ export function InvestmentAddModal({
                 setTickerSuggestOpen(false);
               }}
               className={`flex-1 rounded-md py-2 text-sm font-semibold transition ${
-                flow === FLOW_NEGOCIO ? "bg-surface-raised text-white shadow-sm" : "text-slate-400 hover:text-slate-100"
+                flow === FLOW_NEGOCIO ? "bg-surface-raised text-ink shadow-sm" : "text-slate-400 hover:text-slate-100"
               }`}
             >
               Compra / venda
@@ -345,7 +346,7 @@ export function InvestmentAddModal({
                 setTickerSuggestOpen(false);
               }}
               className={`flex-1 rounded-md py-2 text-sm font-semibold transition ${
-                flow === FLOW_OUTROS ? "bg-surface-raised text-white shadow-sm" : "text-slate-400 hover:text-slate-100"
+                flow === FLOW_OUTROS ? "bg-surface-raised text-ink shadow-sm" : "text-slate-400 hover:text-slate-100"
               }`}
             >
               Provento / ajuste
@@ -470,7 +471,7 @@ export function InvestmentAddModal({
                   <input
                     inputMode="decimal"
                     value={qtyStr}
-                    onChange={(e) => setQtyStr(e.target.value)}
+                    onChange={(e) => setQtyStr(maskQuantity(e.target.value))}
                     placeholder="100"
                     className={field}
                   />
@@ -481,7 +482,7 @@ export function InvestmentAddModal({
                     <input
                       inputMode="decimal"
                       value={unitStr}
-                      onChange={(e) => setUnitStr(e.target.value)}
+                      onChange={(e) => setUnitStr(maskMoney(e.target.value))}
                       placeholder="8,27"
                       className={field}
                     />
@@ -500,7 +501,7 @@ export function InvestmentAddModal({
                   <input
                     inputMode="decimal"
                     value={otherStr}
-                    onChange={(e) => setOtherStr(e.target.value)}
+                    onChange={(e) => setOtherStr(maskMoney(e.target.value))}
                     placeholder="0,00"
                     className={field}
                   />
@@ -515,7 +516,7 @@ export function InvestmentAddModal({
               <div className="mt-5 rounded-lg bg-slate-700/50 px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-slate-300">Valor total</span>
-                  <span className="text-lg font-bold tabular-nums text-white">
+                  <span className="text-lg font-bold tabular-nums text-ink">
                     {totalNegocio != null ? formatBRL(totalNegocio) : "—"}
                   </span>
                 </div>
@@ -631,7 +632,7 @@ export function InvestmentAddModal({
                 <input
                   inputMode="decimal"
                   value={otherAmountStr}
-                  onChange={(e) => setOtherAmountStr(e.target.value)}
+                  onChange={(e) => setOtherAmountStr(maskMoney(e.target.value))}
                   placeholder="0,00"
                   className={field}
                 />
@@ -670,7 +671,7 @@ export function InvestmentAddModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-2 py-2 text-sm font-medium text-slate-300 hover:text-white"
+              className="rounded-lg px-2 py-2 text-sm font-medium text-slate-300 hover:text-ink"
             >
               Cancelar
             </button>

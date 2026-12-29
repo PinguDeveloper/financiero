@@ -139,8 +139,8 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
     <div className="min-h-screen bg-surface text-slate-100">
       <header className="border-b border-surface-border bg-surface/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
-          <Link href="/" className="font-display text-lg font-bold text-white">Atlas Invest</Link>
-          <Link href="/app" className="rounded-lg border border-surface-border px-3 py-2 text-sm text-slate-300 hover:text-white">Meu painel</Link>
+          <Link href="/" className="font-display text-lg font-bold text-ink">Atlas Invest</Link>
+          <Link href="/app" className="rounded-lg border border-surface-border px-3 py-2 text-sm text-slate-300 hover:text-ink">Meu painel</Link>
         </div>
       </header>
 
@@ -151,13 +151,13 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
               {asset.logoUrl ? <img src={asset.logoUrl} alt="" className="h-14 w-14 rounded-xl bg-white object-contain p-1" /> : null}
               <div>
                 <p className="text-sm font-semibold uppercase tracking-widest text-accent">{asset.ticker}</p>
-                <h1 className="font-display text-3xl font-bold text-white sm:text-4xl">{asset.name}</h1>
+                <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">{asset.name}</h1>
               </div>
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-lg border border-surface-border bg-surface-raised p-4">
                 <p className="text-xs uppercase tracking-wide text-slate-500">Preço atual</p>
-                <p className="mt-2 text-2xl font-bold tabular-nums text-white">{asset.price != null ? formatBRL(asset.price) : "—"}</p>
+                <p className="mt-2 text-2xl font-bold tabular-nums text-ink">{asset.price != null ? formatBRL(asset.price) : "—"}</p>
               </div>
               <div className="rounded-lg border border-surface-border bg-surface-raised p-4">
                 <p className="text-xs uppercase tracking-wide text-slate-500">Variação diária</p>
@@ -167,18 +167,18 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
               </div>
               <div className="rounded-lg border border-surface-border bg-surface-raised p-4">
                 <p className="text-xs uppercase tracking-wide text-slate-500">Setor</p>
-                <p className="mt-2 font-semibold text-white">{asset.sector ?? "Não informado"}</p>
+                <p className="mt-2 font-semibold text-ink">{asset.sector ?? "Não informado"}</p>
               </div>
               <div className="rounded-lg border border-surface-border bg-surface-raised p-4">
                 <p className="text-xs uppercase tracking-wide text-slate-500">Segmento</p>
-                <p className="mt-2 font-semibold text-white">{asset.segment ?? "Não informado"}</p>
+                <p className="mt-2 font-semibold text-ink">{asset.segment ?? "Não informado"}</p>
               </div>
             </div>
           </div>
 
           <aside className="rounded-lg border border-accent/30 bg-accent/10 p-5">
             <p className="text-sm font-semibold uppercase tracking-widest text-accent">Atlas Score</p>
-            <p className="mt-3 text-5xl font-bold tabular-nums text-white">{asset.atlasScore.total}</p>
+            <p className="mt-3 text-5xl font-bold tabular-nums text-ink">{asset.atlasScore.total}</p>
             <p className="mt-1 text-sm text-slate-300">nota de 0 a 100</p>
             <div className="mt-5 space-y-2 text-sm">
               {[
@@ -190,7 +190,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between gap-3">
                   <span className="text-slate-400">{label}</span>
-                  <span className="font-semibold tabular-nums text-white">{value}</span>
+                  <span className="font-semibold tabular-nums text-ink">{value}</span>
                 </div>
               ))}
             </div>
@@ -209,7 +209,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
 
         <section className="mt-8 rounded-lg border border-surface-border bg-surface-raised p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-bold text-white">Histórico de preço</h2>
+            <h2 className="font-display text-xl font-bold text-ink">Histórico de preço</h2>
             <div className="flex gap-1 overflow-x-auto rounded-lg border border-surface-border bg-surface p-1">
               {ASSET_RANGES.map((item) => (
                 <button
@@ -232,7 +232,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
                     <stop offset="95%" stopColor="#3d8bfd" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="#243040" vertical={false} />
+                <CartesianGrid stroke="rgb(var(--line))" vertical={false} />
                 <XAxis dataKey="date" tick={{ fill: "#94a3b8", fontSize: 12 }} minTickGap={28} />
                 <YAxis tick={{ fill: "#94a3b8", fontSize: 12 }} tickFormatter={(v) => `R$ ${Number(v).toFixed(0)}`} width={58} />
                 <Tooltip formatter={(v: number) => formatBRL(v)} {...chartTooltipDark} />
@@ -246,14 +246,14 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
           {asset.indicators.map((indicator) => (
             <div key={indicator.key} className="rounded-lg border border-surface-border bg-surface-raised p-4">
               <p className="text-xs uppercase tracking-wide text-slate-500">{indicator.label}</p>
-              <p className="mt-2 text-xl font-bold tabular-nums text-white">{formatMetric(indicator)}</p>
+              <p className="mt-2 text-xl font-bold tabular-nums text-ink">{formatMetric(indicator)}</p>
             </div>
           ))}
         </section>
 
         <section className="mt-8 grid gap-6 lg:grid-cols-2">
           <div className="rounded-lg border border-surface-border bg-surface-raised p-5">
-            <h2 className="font-display text-xl font-bold text-white">Dividendos e proventos</h2>
+            <h2 className="font-display text-xl font-bold text-ink">Dividendos e proventos</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg bg-surface p-4">
                 <p className="text-xs text-slate-500">DY 12 meses</p>
@@ -261,11 +261,11 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
               </div>
               <div className="rounded-lg bg-surface p-4">
                 <p className="text-xs text-slate-500">Último provento</p>
-                <p className="mt-1 text-2xl font-bold text-white">{asset.lastDividend ? formatBRL(asset.lastDividend.amount) : "—"}</p>
+                <p className="mt-1 text-2xl font-bold text-ink">{asset.lastDividend ? formatBRL(asset.lastDividend.amount) : "—"}</p>
               </div>
               <div className="rounded-lg bg-surface p-4">
                 <p className="text-xs text-slate-500">Data com</p>
-                <p className="mt-1 text-lg font-bold text-white">{formatDateBR(asset.lastDividend?.date)}</p>
+                <p className="mt-1 text-lg font-bold text-ink">{formatDateBR(asset.lastDividend?.date)}</p>
                 <p className="mt-1 text-xs text-slate-500">Último prazo para ter direito</p>
               </div>
               <div className="rounded-lg bg-surface p-4">
@@ -289,10 +289,10 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
                   <tbody className="divide-y divide-surface-border">
                     {asset.dividends.slice(0, 12).map((d, i) => (
                       <tr key={i} className="text-slate-300">
-                        <td className="py-2.5 pr-4 font-medium text-white">{d.label || "Dividendo"}</td>
+                        <td className="py-2.5 pr-4 font-medium text-ink">{d.label || "Dividendo"}</td>
                         <td className="py-2.5 pr-4 tabular-nums">{formatDateBR(d.date)}</td>
                         <td className="py-2.5 pr-4 tabular-nums text-income">{formatDateBR(d.paymentDate)}</td>
-                        <td className="py-2.5 text-right tabular-nums font-semibold text-white">{formatBRL(d.amount)}</td>
+                        <td className="py-2.5 text-right tabular-nums font-semibold text-ink">{formatBRL(d.amount)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -303,7 +303,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
             <div className="mt-5 h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dividendBars}>
-                  <CartesianGrid stroke="#243040" vertical={false} />
+                  <CartesianGrid stroke="rgb(var(--line))" vertical={false} />
                   <XAxis dataKey="month" tick={{ fill: "#94a3b8", fontSize: 12 }} />
                   <YAxis tick={{ fill: "#94a3b8", fontSize: 12 }} />
                   <Tooltip formatter={(v: number) => formatBRL(v)} {...chartTooltipDark} />
@@ -314,20 +314,20 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
           </div>
 
           <div className="rounded-lg border border-surface-border bg-surface-raised p-5">
-            <h2 className="font-display text-xl font-bold text-white">Análise automática</h2>
+            <h2 className="font-display text-xl font-bold text-ink">Análise automática</h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">{asset.automaticAnalysis.summary}</p>
             <div className="mt-5 space-y-3 text-sm text-slate-400">
-              <p><span className="font-semibold text-white">Valuation:</span> {asset.automaticAnalysis.valuation}</p>
-              <p><span className="font-semibold text-white">Rentabilidade:</span> {asset.automaticAnalysis.profitability}</p>
-              <p><span className="font-semibold text-white">Endividamento:</span> {asset.automaticAnalysis.debt}</p>
-              <p><span className="font-semibold text-white">Dividendos:</span> {asset.automaticAnalysis.dividends}</p>
-              <p><span className="font-semibold text-white">Crescimento:</span> {asset.automaticAnalysis.growth}</p>
+              <p><span className="font-semibold text-ink">Valuation:</span> {asset.automaticAnalysis.valuation}</p>
+              <p><span className="font-semibold text-ink">Rentabilidade:</span> {asset.automaticAnalysis.profitability}</p>
+              <p><span className="font-semibold text-ink">Endividamento:</span> {asset.automaticAnalysis.debt}</p>
+              <p><span className="font-semibold text-ink">Dividendos:</span> {asset.automaticAnalysis.dividends}</p>
+              <p><span className="font-semibold text-ink">Crescimento:</span> {asset.automaticAnalysis.growth}</p>
             </div>
           </div>
         </section>
 
         <section className="mt-8 rounded-lg border border-surface-border bg-surface-raised p-5">
-  <h2 className="font-display text-xl font-bold text-white">
+  <h2 className="font-display text-xl font-bold text-ink">
     {(["fii", "etf"] as string[]).includes(asset.kind)
   ? "Dividendos pagos por ano"
   : "Crescimento histórico"}
@@ -335,7 +335,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
   <div className="mt-5 h-80">
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={annualBars}>
-        <CartesianGrid stroke="#243040" vertical={false} />
+        <CartesianGrid stroke="rgb(var(--line))" vertical={false} />
         <XAxis dataKey="year" tick={{ fill: "#94a3b8", fontSize: 12 }} />
         <YAxis tick={{ fill: "#94a3b8", fontSize: 12 }} tickFormatter={(v) => compactCurrency(Number(v))} width={82} />
         <Tooltip formatter={(v: number) => compactCurrency(v)} {...chartTooltipDark} />
@@ -351,7 +351,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
         <section className="mt-8 rounded-lg border border-surface-border bg-surface-raised p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-display text-xl font-bold text-white">Comparar ativos</h2>
+              <h2 className="font-display text-xl font-bold text-ink">Comparar ativos</h2>
               <p className="mt-1 text-sm text-slate-500">Compare indicadores lado a lado.</p>
             </div>
             <div className="flex gap-2">
@@ -359,7 +359,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
                 value={compareTicker}
                 onChange={(e) => setCompareTicker(e.target.value.toUpperCase())}
                 placeholder="Ex.: VALE3"
-                className="w-36 rounded-lg border border-surface-border bg-surface px-3 py-2 text-sm text-white outline-none focus:border-accent"
+                className="w-36 rounded-lg border border-surface-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-accent"
               />
               <button type="button" onClick={() => void compare()} disabled={busy} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Comparar</button>
             </div>
@@ -371,7 +371,7 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
               </thead>
               <tbody className="divide-y divide-surface-border">
                 {comparisonRows.map((row) => (
-                  <tr key={row.label}><td className="py-3 text-slate-400">{row.label}</td><td className="font-semibold text-white">{row.a}</td><td className="font-semibold text-white">{row.b}</td></tr>
+                  <tr key={row.label}><td className="py-3 text-slate-400">{row.label}</td><td className="font-semibold text-ink">{row.a}</td><td className="font-semibold text-ink">{row.b}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -380,18 +380,18 @@ export function AssetAnalysisClient({ asset }: { asset: AssetAnalysis }) {
 
         <section className="mt-8 grid gap-6 lg:grid-cols-2">
           <div className="rounded-lg border border-surface-border bg-surface-raised p-5">
-            <h2 className="font-display text-xl font-bold text-white">Concorrentes</h2>
+            <h2 className="font-display text-xl font-bold text-ink">Concorrentes</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {asset.competitors.length ? asset.competitors.map((ticker) => (
-                <Link key={ticker} href={`/ativos/${ticker}`} className="rounded-lg border border-surface-border bg-surface px-3 py-2 text-sm font-semibold text-slate-300 hover:text-white">{ticker}</Link>
+                <Link key={ticker} href={`/ativos/${ticker}`} className="rounded-lg border border-surface-border bg-surface px-3 py-2 text-sm font-semibold text-slate-300 hover:text-ink">{ticker}</Link>
               )) : <p className="text-sm text-slate-500">Sem pares definidos para este setor.</p>}
             </div>
           </div>
           <div className="rounded-lg border border-surface-border bg-surface-raised p-5">
-            <h2 className="font-display text-xl font-bold text-white">Notícias relacionadas</h2>
+            <h2 className="font-display text-xl font-bold text-ink">Notícias relacionadas</h2>
             <div className="mt-4 space-y-3">
               {asset.news.map((item) => (
-                <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="block rounded-lg border border-surface-border bg-surface p-3 text-sm text-slate-300 hover:text-white">
+                <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="block rounded-lg border border-surface-border bg-surface p-3 text-sm text-slate-300 hover:text-ink">
                   <span className="font-semibold">{item.title}</span>
                   <span className="mt-1 block text-xs text-slate-500">{item.source}</span>
                 </a>

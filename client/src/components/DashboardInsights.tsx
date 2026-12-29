@@ -53,7 +53,7 @@ export function DashboardInsights({
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="font-display text-lg font-semibold tracking-tight text-white">Indicadores do mês</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-ink">Indicadores do mês</h2>
         <p className="mt-1 text-sm text-slate-500">
           {monthLabel} · comparação com {prevLabel}
         </p>

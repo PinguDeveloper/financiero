@@ -27,8 +27,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("tema")||"dark"}catch(e){}`,
+          }}
+        />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

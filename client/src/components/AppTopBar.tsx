@@ -7,7 +7,7 @@ export function AppTopBar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-display text-sm font-bold text-slate-400 transition hover:text-white"
+          className="font-display text-sm font-bold text-slate-400 transition hover:text-ink"
         >
           Atlas Invest
         </Link>

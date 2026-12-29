@@ -73,7 +73,7 @@ export function SubscriptionPanel({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Plano</p>
-            <p className="mt-1 font-display text-xl font-bold text-white">
+            <p className="mt-1 font-display text-xl font-bold text-ink">
               {subscription.planLabel}
             </p>
           </div>
@@ -87,7 +87,7 @@ export function SubscriptionPanel({
         <dl className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-surface-border bg-surface px-4 py-3">
             <dt className="text-xs uppercase tracking-wide text-slate-500">Início</dt>
-            <dd className="mt-1 text-sm font-medium text-white">
+            <dd className="mt-1 text-sm font-medium text-ink">
               {subscription.accessStartedAt
                 ? formatDateTime(subscription.accessStartedAt)
                 : "—"}
@@ -97,7 +97,7 @@ export function SubscriptionPanel({
             <dt className="text-xs uppercase tracking-wide text-slate-500">
               {subscription.hasAccess ? "Válido até" : "Encerrou em"}
             </dt>
-            <dd className="mt-1 text-sm font-medium text-white">
+            <dd className="mt-1 text-sm font-medium text-ink">
               {subscription.accessEndsAt
                 ? formatDateTime(subscription.accessEndsAt)
                 : "—"}
@@ -127,7 +127,7 @@ export function SubscriptionPanel({
         <button
           type="button"
           onClick={() => void onRefresh()}
-          className="mt-6 rounded-xl border border-surface-border px-6 py-2.5 text-sm font-medium text-slate-400 hover:border-slate-500 hover:text-white"
+          className="mt-6 rounded-xl border border-surface-border px-6 py-2.5 text-sm font-medium text-slate-400 hover:border-slate-500 hover:text-ink"
         >
           Atualizar
         </button>

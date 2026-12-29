@@ -70,7 +70,7 @@ export function UserAccountMenu({ showAppLink }: { showAppLink?: boolean }) {
               role="menuitem"
               href="/app"
               onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-surface hover:text-white"
+              className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-surface hover:text-ink"
             >
               Meu painel
             </Link>
@@ -79,7 +79,7 @@ export function UserAccountMenu({ showAppLink }: { showAppLink?: boolean }) {
             role="menuitem"
             href="/app?tab=assinatura"
             onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-surface hover:text-white"
+            className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-surface hover:text-ink"
           >
             Assinatura
           </Link>

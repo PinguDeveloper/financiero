@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AppTopBar } from "./components/AppTopBar";
+import { Icon } from "./components/Icon";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { UpcomingInstallments } from "./components/UpcomingInstallments";
+import { UserAccountMenu } from "./components/UserAccountMenu";
 import { AnimatePresence, motion } from "framer-motion";
 import { SavingsBoxesPanel } from "./components/SavingsBoxesPanel";
 import { MotionSection } from "./lib/motion";
@@ -30,15 +33,16 @@ function currentYearMonth() {
   return new Date().toISOString().slice(0, 7);
 }
 
-type MainTab = "dashboard" | "parcelas" | "investimentos" | "ativos" | "assinatura";
+type MainTab = "dashboard" | "gastos" | "parcelas" | "investimentos" | "ativos" | "alertas" | "assinatura";
 
-const TAB_LABEL: Record<MainTab, string> = {
-  dashboard: "Painel",
-  parcelas: "Parcelas",
-  investimentos: "Investimentos",
-  ativos: "Ativos",
-  assinatura: "Assinatura",
-};
+const NAV = [
+  { id: "dashboard", label: "Início", icon: "home" },
+  { id: "gastos", label: "Gastos", icon: "receipt" },
+  { id: "parcelas", label: "Parcelas", icon: "card" },
+  { id: "investimentos", label: "Carteira", icon: "wallet" },
+  { id: "alertas", label: "Alertas", icon: "bell" },
+  { id: "assinatura", label: "Conta", icon: "user" },
+] as const;
 
 export default function App() {
   return <FinanceShell />;
@@ -46,6 +50,8 @@ export default function App() {
 
 function parseMainTab(value: string | null): MainTab {
   if (
+    value === "gastos" ||
+    value === "alertas" ||
     value === "parcelas" ||
     value === "investimentos" ||
     value === "ativos" ||
@@ -62,7 +68,6 @@ function FinanceShell() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  if (!user) return null;
 
   const showPaywall = subscription && !subscription.hasAccess;
 
@@ -110,6 +115,8 @@ function FinanceShell() {
     error,
   } = useFinance();
 
+  const [newOpen, setNewOpen] = useState(false);
+
   const months = useMemo(() => {
     const m = availableMonths(transactions, investmentEntries);
     const cur = currentYearMonth();
@@ -134,9 +141,66 @@ function FinanceShell() {
     [transactions, investmentEntries, effectiveMonth]
   );
 
+  if (!user) return null;
+
+  const section = tab === "ativos" ? "investimentos" : tab;
+  const title = NAV.find((n) => n.id === section)?.label;
+  const go = (next: MainTab) => {
+    setNewOpen(false);
+    selectTab(next);
+  };
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <AppTopBar />
+    <div className="min-h-screen md:pl-56">
+      <nav aria-label="Seções principais" className="fixed inset-x-0 bottom-0 z-50 flex border-t border-surface-border bg-surface-raised pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-56 md:flex-col md:gap-1 md:border-r md:border-t-0 md:p-4">
+        <p className="mb-6 hidden px-3 font-display text-lg font-bold text-ink md:block">Atlas Invest</p>
+        {NAV.map(({ id, label, icon }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => go(id)}
+            aria-current={section === id ? "page" : undefined}
+            className={`flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium md:flex-none md:flex-row md:gap-3 md:rounded-xl md:px-3 md:py-2.5 md:text-sm ${
+              section === id ? "text-accent md:bg-accent/10" : "text-slate-400 hover:text-ink"
+            }`}
+          >
+            <Icon name={icon} />
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="mx-auto max-w-5xl px-4 pb-28 pt-5 sm:px-6 md:pb-10">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          {tab === "dashboard" || tab === "gastos" ? (
+            <select aria-label="Mês de análise" value={effectiveMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="rounded-xl border border-surface-border bg-surface-raised px-3 py-2 text-sm text-ink">
+              {months.map((ym) => (
+                <option key={ym} value={ym}>
+                  {formatMonthLabel(ym)}
+                </option>
+              ))}
+            </select>
+          ) : null}
+          <div className="relative">
+            <button type="button" onClick={() => setNewOpen((o) => !o)} aria-expanded={newOpen} className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white">
+              + Novo
+            </button>
+            {newOpen ? (
+              <div className="absolute left-0 z-40 mt-2 w-48 rounded-xl border border-surface-border bg-surface-raised p-1 shadow-lg sm:left-auto sm:right-0">
+                {([["gastos", "Gasto ou receita"], ["parcelas", "Parcelamento"], ["investimentos", "Investimento"]] as const).map(([id, label]) => (
+                  <button key={id} type="button" onClick={() => go(id)} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-ink hover:bg-accent/10">
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <ThemeToggle />
+          <UserAccountMenu />
+        </div>
+      </header>
 
       {showPaywall ? (
         <SubscriptionPaywall subscription={subscription} onRefresh={refreshMe} />
@@ -149,67 +213,13 @@ function FinanceShell() {
         </p>
       ) : null}
 
-      <header className="flex flex-col gap-8 border-b border-surface-border pb-10 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex-1">
-          <p className="text-sm font-medium uppercase tracking-widest text-accent">
-            Painel pessoal
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Controle financeiro
-          </h1>
-          <p className="mt-2 max-w-xl text-slate-500">
-            Organize entradas, saídas, parcelas e investimentos em um só lugar.
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-end">
-          {tab === "dashboard" && (
-            <div className="flex flex-col gap-1">
-              <label className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                Mês de análise
-              </label>
-              <select
-                value={effectiveMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                className="min-w-[200px] rounded-xl border border-surface-border bg-surface-raised px-4 py-3 text-slate-100 outline-none ring-accent/20 transition hover:border-slate-300 focus:ring-2"
-              >
-                {months.map((ym) => (
-                  <option key={ym} value={ym}>
-                    {formatMonthLabel(ym)}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-        </div>
-      </header>
-
       {error && (
         <p className="mt-6 rounded-xl border border-expense/20 bg-expense/5 px-4 py-3 text-sm text-expense">
           {error}
         </p>
       )}
 
-      <nav
-        className="mt-10 flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch] md:flex-wrap"
-        aria-label="Seções principais"
-      >
-        {(Object.keys(TAB_LABEL) as MainTab[]).map((id) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => selectTab(id)}
-            className={`shrink-0 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] ${
-              tab === id
-                ? "bg-accent text-white shadow-md shadow-accent/20"
-                : "border border-surface-border bg-surface-raised text-slate-300 hover:border-slate-500 hover:text-white"
-            }`}
-          >
-            {TAB_LABEL[id]}
-          </button>
-        ))}
-      </nav>
-
-      <main className="mt-12 min-h-[40vh]">
+      <main className="min-h-[40vh]">
         {loading ? (
           <PageSkeleton />
         ) : (
@@ -220,65 +230,41 @@ function FinanceShell() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -8 }}
               transition={{ duration: 0.25 }}
-              className="flex flex-col gap-12 lg:gap-14"
+              className="flex flex-col gap-6"
             >
               {tab === "dashboard" && (
                 <>
-                  <section className="space-y-5">
-                    <div>
-                      <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-slate-400">
-                        Resumo do mês
-                      </h2>
-                      <p className="mt-1 text-xs text-slate-400">{formatMonthLabel(effectiveMonth)}</p>
-                    </div>
-                    <StatCards
-                      income={monthSummary.income}
-                      expense={monthSummary.expense}
-                      balance={monthSummary.balance}
-                      highlightBalance
-                    />
-                  </section>
-
-                  <DashboardInsights
-                    transactions={transactions}
-                    investmentEntries={investmentEntries}
-                    effectiveMonth={effectiveMonth}
-                    monthSummary={monthSummary}
-                  />
-
+                  <StatCards income={monthSummary.income} expense={monthSummary.expense} balance={monthSummary.balance} highlightBalance />
+                  <UpcomingInstallments plans={installmentPlans} />
+                  <ChartsSection filtered={filtered} investmentEntries={investmentEntries} selectedMonth={effectiveMonth} />
+                  <TransactionTable rows={[...filtered].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5)} onRemove={removeTransaction} />
                   <MotionSection delay={0.05}>
-                    <SavingsBoxesPanel
-                      boxes={savingsBoxes}
-                      onAdd={addSavingsBox}
-                      onDeposit={depositSavingsBox}
-                      onRemove={removeSavingsBox}
-                    />
+                    <SavingsBoxesPanel boxes={savingsBoxes} onAdd={addSavingsBox} onDeposit={depositSavingsBox} onRemove={removeSavingsBox} />
                   </MotionSection>
-
-                  <AddTransactionForm categories={categories} onAdd={addTransaction} />
-
-                  <ChartsSection
-                    filtered={filtered}
-                    investmentEntries={investmentEntries}
-                    selectedMonth={effectiveMonth}
-                  />
-
-                  <DashboardExtendedCharts
-                    transactions={transactions}
-                    investmentEntries={investmentEntries}
-                  />
-
-                  <div className="max-w-3xl">
-                    <IncomeByCategoryMini
-                      filtered={filtered}
-                      investmentEntries={investmentEntries}
-                      selectedMonth={effectiveMonth}
-                    />
-                  </div>
-
-                  <TransactionTable rows={filtered} onRemove={removeTransaction} />
                 </>
               )}
+
+              {tab === "gastos" && (
+                <>
+                  <AddTransactionForm categories={categories} onAdd={addTransaction} />
+                  <TransactionTable rows={filtered} onRemove={removeTransaction} />
+                  <DashboardInsights transactions={transactions} investmentEntries={investmentEntries} effectiveMonth={effectiveMonth} monthSummary={monthSummary} />
+                  <DashboardExtendedCharts transactions={transactions} investmentEntries={investmentEntries} />
+                  <IncomeByCategoryMini filtered={filtered} investmentEntries={investmentEntries} selectedMonth={effectiveMonth} />
+                </>
+              )}
+
+              {section === "investimentos" && (
+                <div className="flex gap-2">
+                  {([["investimentos", "Minha carteira"], ["ativos", "Explorar ativos"]] as const).map(([id, label]) => (
+                    <button key={id} type="button" onClick={() => go(id)} className={`rounded-xl px-4 py-2 text-sm font-semibold ${tab === id ? "bg-accent text-white" : "border border-surface-border text-slate-300"}`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {tab === "alertas" && <PriceAlertsCard />}
 
               {tab === "parcelas" && (
                 <InstallmentsPanel
@@ -300,12 +286,7 @@ function FinanceShell() {
                 />
               )}
 
-              {tab === "ativos" && (
-                <>
-                  <PriceAlertsCard />
-                  <AssetsTabPanel investmentEntries={investmentEntries} />
-                </>
-              )}
+              {tab === "ativos" && <AssetsTabPanel investmentEntries={investmentEntries} />}
 
               {tab === "assinatura" && (
                 <SubscriptionPanel
@@ -319,9 +300,7 @@ function FinanceShell() {
         )}
       </main>
 
-      <footer className="mt-20 border-t border-surface-border pt-8 text-center text-xs text-slate-400">
-        Controle financeiro
-      </footer>
+      </div>
     </div>
   );
 }

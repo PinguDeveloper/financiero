@@ -84,11 +84,11 @@ export function PwaInstallBanner() {
       aria-label="Instalar aplicativo"
     >
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white">Instalar o Atlas Invest</p>
+        <p className="text-sm font-semibold text-ink">Instalar o Atlas Invest</p>
         {iosHint ? (
           <p className="mt-1 text-xs leading-relaxed text-slate-300">
-            No iPhone/iPad: toque em <strong className="text-white">Compartilhar</strong> (ícone na barra do
-            Safari) e escolha <strong className="text-white">Adicionar à Tela de Início</strong>.
+            No iPhone/iPad: toque em <strong className="text-ink">Compartilhar</strong> (ícone na barra do
+            Safari) e escolha <strong className="text-ink">Adicionar à Tela de Início</strong>.
           </p>
         ) : deferred ? (
           <p className="mt-1 text-xs text-slate-400">
@@ -114,7 +114,7 @@ export function PwaInstallBanner() {
         <button
           type="button"
           onClick={dismiss}
-          className="rounded-xl border border-surface-border px-4 py-2 text-xs font-medium text-slate-400 hover:text-white"
+          className="rounded-xl border border-surface-border px-4 py-2 text-xs font-medium text-slate-400 hover:text-ink"
         >
           Agora não
         </button>

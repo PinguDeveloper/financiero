@@ -29,7 +29,7 @@ const PIE_COLORS = ["#34d399", "#3d8bfd", "#fbbf24", "#22d3ee", "#c084fc", "#94a
 
 const tooltipStyle = {
   background: "#161d26",
-  border: "1px solid #243040",
+  border: "1px solid rgb(var(--line))",
   borderRadius: "12px",
   color: "#f1f5f9",
 };
@@ -327,7 +327,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl space-y-2">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-white">Investimentos</h2>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink">Investimentos</h2>
           <p className="text-sm leading-relaxed text-slate-400">
             Compras, vendas, proventos e ajustes. Cotações atualizadas automaticamente ao abrir esta aba.
           </p>
@@ -379,7 +379,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
         <article className={kpiCard}>
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Patrimônio total</p>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
-            <p className="font-display text-2xl font-bold tabular-nums tracking-tight text-white sm:text-3xl">
+            <p className="font-display text-2xl font-bold tabular-nums tracking-tight text-ink sm:text-3xl">
               {formatBRL(portfolio.patrimonio)}
             </p>
             {portfolio.pnlPct != null ? (
@@ -468,7 +468,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
         <section className={chartCard}>
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h3 className="font-display text-base font-semibold text-white">Evolução do patrimônio</h3>
+              <h3 className="font-display text-base font-semibold text-ink">Evolução do patrimônio</h3>
               <p className="text-xs text-slate-500">Aportes e proventos por mês (lançamentos)</p>
             </div>
           </div>
@@ -478,7 +478,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={evolutionData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#243040" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" vertical={false} />
                   <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 10 }} />
                   <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
                   <Tooltip formatter={(v: number) => formatBRL(v)} {...chartTooltipProps} />
@@ -505,7 +505,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
 
         <section className={chartCard}>
           <div className="mb-4">
-            <h3 className="font-display text-base font-semibold text-white">Ativos na carteira</h3>
+            <h3 className="font-display text-base font-semibold text-ink">Ativos na carteira</h3>
             <p className="text-xs text-slate-500">Distribuição por classe (valor atual ou custo)</p>
           </div>
           <div className="h-[min(280px,55vw)] min-h-[220px] w-full">
@@ -540,7 +540,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
 
       {/* Meus ativos — cards por classe, expansível */}
       <section>
-        <h3 className="font-display text-lg font-semibold text-white">
+        <h3 className="font-display text-lg font-semibold text-ink">
           Meus ativos{" "}
           <span className="text-base font-normal text-slate-500">({openTickerCount})</span>
         </h3>
@@ -569,7 +569,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                       {categoryEmoji(bucket.type)}
                     </div>
                     <div>
-                      <p className="font-display text-base font-semibold text-white">{bucket.type}</p>
+                      <p className="font-display text-base font-semibold text-ink">{bucket.type}</p>
                       <p className="text-xs text-slate-500">{bucket.count} ativo{bucket.count !== 1 ? "s" : ""}</p>
                     </div>
                   </div>
@@ -577,7 +577,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                   <div className="grid flex-1 grid-cols-2 gap-3 text-sm sm:grid-cols-4 lg:max-w-3xl">
                     <div>
                       <p className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Valor total</p>
-                      <p className="mt-0.5 font-semibold tabular-nums text-white">
+                      <p className="mt-0.5 font-semibold tabular-nums text-ink">
                         {bucket.count === 0 ? "—" : formatBRL(bucket.displayValue)}
                       </p>
                     </div>
@@ -606,7 +606,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                   <button
                     type="button"
                     onClick={() => toggleType(bucket.type)}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-full border border-surface-border text-slate-400 transition hover:bg-surface hover:text-white sm:self-center"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center self-end rounded-full border border-surface-border text-slate-400 transition hover:bg-surface hover:text-ink sm:self-center"
                     aria-expanded={expanded}
                     aria-label={expanded ? "Recolher" : "Expandir"}
                   >
@@ -669,7 +669,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                                 <td className="py-3 pr-4 text-right tabular-nums text-slate-300">
                                   {walletPct != null ? `${walletPct.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%` : "—"}
                                 </td>
-                                <td className="py-3 pr-4 text-right font-semibold tabular-nums text-white">
+                                <td className="py-3 pr-4 text-right font-semibold tabular-nums text-ink">
                                   {formatBRL(saldo)}
                                 </td>
                                 <td className="max-w-[180px] py-3 text-xs text-slate-500">
@@ -730,7 +730,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                               </div>
                               <div>
                                 <dt>Saldo total</dt>
-                                <dd className="font-medium tabular-nums text-white">{formatBRL(saldo)}</dd>
+                                <dd className="font-medium tabular-nums text-ink">{formatBRL(saldo)}</dd>
                               </div>
                               <div className="col-span-2">
                                 <dt>Setor</dt>
@@ -754,7 +754,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
       {/* Histórico */}
       <section className={sectionCard}>
         <div className="border-b border-surface-border px-6 py-5">
-          <h2 className="font-display text-lg font-semibold text-white">Movimentações</h2>
+          <h2 className="font-display text-lg font-semibold text-ink">Movimentações</h2>
           <p className="mt-1 text-sm text-slate-500">Histórico completo de lançamentos</p>
         </div>
         {entries.length === 0 ? (
@@ -786,7 +786,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                     <td className="px-6 py-4">
                       <AssetTypeBadge type={row.assetType} />
                     </td>
-                    <td className="px-6 py-4 font-mono font-medium text-white">{row.assetName}</td>
+                    <td className="px-6 py-4 font-mono font-medium text-ink">{row.assetName}</td>
                     <td className="whitespace-nowrap px-6 py-4 text-right text-slate-400">
                       {row.quantity != null && row.unitPrice != null ? (
                         <span className="tabular-nums">
@@ -803,7 +803,7 @@ export function InvestmentsPanel({ entries, summary, onAdd, onRemove, onSyncProv
                       )}
                     </td>
                     <td className="max-w-[160px] truncate px-6 py-4 text-slate-500">{row.notes || "—"}</td>
-                    <td className="whitespace-nowrap px-6 py-4 text-right font-medium tabular-nums text-white">
+                    <td className="whitespace-nowrap px-6 py-4 text-right font-medium tabular-nums text-ink">
                       {formatBRL(row.amount)}
                     </td>
                     <td className="px-6 py-4 text-right">

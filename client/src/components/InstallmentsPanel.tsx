@@ -1,3 +1,4 @@
+import { maskMoney } from "../lib/masks";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import type { InstallmentPlan } from "../types";
 import { formatBRL } from "../lib/format";
@@ -129,7 +130,7 @@ function PlanCard({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{plan.category}</p>
-          <h3 className="mt-1 font-display text-xl font-semibold text-white">{plan.description}</h3>
+          <h3 className="mt-1 font-display text-xl font-semibold text-ink">{plan.description}</h3>
           <p className="mt-2 text-sm text-slate-400">
             {formatBRL(plan.installmentAmount)} × {plan.totalInstallments} parcelas · 1ª parcela (ref.):{" "}
             {formatISODateToBR(plan.firstDueDate)}
@@ -142,7 +143,7 @@ function PlanCard({
               </span>
               <span className="rounded-full bg-surface px-3 py-1 text-sm font-medium text-slate-200">
                 Dívida restante:{" "}
-                <AnimatedNumber value={debtLeft} formatter={formatBRL} className="font-semibold text-white" />
+                <AnimatedNumber value={debtLeft} formatter={formatBRL} className="font-semibold text-ink" />
               </span>
             </div>
           ) : null}
@@ -226,7 +227,7 @@ function PlanCard({
             value={payNumberStr}
             onChange={(e) => setPayNumberStr(e.target.value)}
             disabled={allPaid}
-            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2 disabled:opacity-50"
+            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2 disabled:opacity-50"
           >
             {Array.from({ length: plan.totalInstallments }, (_, i) => i + 1).map((n) => (
               <option key={n} value={String(n)} disabled={paidSet.has(n)}>
@@ -244,7 +245,7 @@ function PlanCard({
             value={payDate}
             onChange={setPayDate}
             disabled={allPaid}
-            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2 disabled:opacity-50"
+            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2 disabled:opacity-50"
           />
         </div>
         <button
@@ -322,7 +323,7 @@ export function InstallmentsPanel({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-5 shadow-lg shadow-black/10">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Resumo da dívida</p>
-            <p className="mt-2 font-display text-2xl font-bold tabular-nums text-white">
+            <p className="mt-2 font-display text-2xl font-bold tabular-nums text-ink">
               <AnimatedNumber value={totals.debt} formatter={formatBRL} />
             </p>
             <p className="mt-2 text-sm text-slate-400">
@@ -352,7 +353,7 @@ export function InstallmentsPanel({
               <ul className="mt-3 space-y-2 text-sm text-amber-100/90">
                 {dueAlerts.map((a) => (
                   <li key={`${a.planId}-${a.installmentNumber}`}>
-                    <span className="font-medium text-white">{a.description}</span> — {a.installmentNumber}ª em{" "}
+                    <span className="font-medium text-ink">{a.description}</span> — {a.installmentNumber}ª em{" "}
                     {formatISODateToBR(a.dueDate)}
                     {a.daysFromToday < 0 ? (
                       <span className="text-expense"> (atrasada)</span>
@@ -399,7 +400,7 @@ export function InstallmentsPanel({
       ) : null}
 
       <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-5 shadow-lg shadow-black/10">
-        <h2 className="font-display text-lg font-semibold text-white">Novo parcelamento</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Novo parcelamento</h2>
         <p className="mt-1 text-sm text-slate-400">
           Registre a compra (ex.: celular em 10x). Depois você informa qual parcela pagou; cada pagamento entra
           como despesa no mês da data escolhida.
@@ -411,7 +412,7 @@ export function InstallmentsPanel({
               value={desc}
               onChange={(e) => setDesc(e.target.value)}
               placeholder="Ex.: Celular, geladeira…"
-              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
+              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
             />
           </div>
           <div className="lg:col-span-2">
@@ -419,7 +420,7 @@ export function InstallmentsPanel({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
+              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>
@@ -437,7 +438,7 @@ export function InstallmentsPanel({
               max={240}
               value={totalStr}
               onChange={(e) => setTotalStr(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
+              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
             />
           </div>
           <div className="lg:col-span-2">
@@ -448,9 +449,9 @@ export function InstallmentsPanel({
               required
               inputMode="decimal"
               value={amountStr}
-              onChange={(e) => setAmountStr(e.target.value)}
+              onChange={(e) => setAmountStr(maskMoney(e.target.value))}
               placeholder="0,00"
-              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
+              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
             />
           </div>
           <div className="lg:col-span-2">
@@ -460,7 +461,7 @@ export function InstallmentsPanel({
             <DateInputBR
               value={firstDue}
               onChange={setFirstDue}
-              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
+              className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 transition-colors duration-200 focus:border-accent focus:ring-2"
             />
           </div>
           <div className="sm:col-span-2 lg:col-span-1">
@@ -475,7 +476,7 @@ export function InstallmentsPanel({
       </section>
 
       <section>
-        <h2 className="mb-4 font-display text-lg font-semibold text-white">Planos ativos</h2>
+        <h2 className="mb-4 font-display text-lg font-semibold text-ink">Planos ativos</h2>
         {plans.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-surface-border bg-surface-raised/50 p-10 text-center text-slate-400">
             Nenhum parcelamento cadastrado. Use o formulário acima para criar um plano (ex.: 10 parcelas).

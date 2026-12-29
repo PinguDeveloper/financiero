@@ -107,7 +107,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
         <Link href="/" className="block text-center text-xs font-semibold uppercase tracking-widest text-accent hover:underline">
           Atlas Invest
         </Link>
-        <h1 className="mt-2 text-center font-display text-2xl font-bold text-white">{title}</h1>
+        <h1 className="mt-2 text-center font-display text-2xl font-bold text-ink">{title}</h1>
         <p className="mt-2 text-center text-sm text-slate-400">
           {mode === "forgot" && !success
             ? "Informe o e-mail da sua conta. Enviaremos um link seguro para criar uma nova senha."
@@ -120,7 +120,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
 
         {mode === "forgot" && success ? (
           <div className="mt-8 space-y-4 rounded-xl border border-accent/25 bg-accent/5 p-5 text-left">
-            <p className="text-sm font-semibold text-white">Próximos passos</p>
+            <p className="text-sm font-semibold text-ink">Próximos passos</p>
             <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-300">
               <li>
                 Abra o e-mail enviado para <span className="font-medium text-accent">{email}</span>
@@ -168,7 +168,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
                 setForgotEmailSent(false);
                 setDevResetUrl(null);
               }}
-              className="w-full rounded-xl border border-surface-border py-2.5 text-sm font-medium text-slate-300 hover:text-white"
+              className="w-full rounded-xl border border-surface-border py-2.5 text-sm font-medium text-slate-300 hover:text-ink"
             >
               Voltar ao login
             </button>
@@ -194,7 +194,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+                className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
               />
             </div>
           )}
@@ -221,7 +221,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
                 maxLength={6}
                 value={verifyCode}
                 onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, ""))}
-                className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-center font-mono text-2xl tracking-[0.4em] text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+                className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-center font-mono text-2xl tracking-[0.4em] text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
               />
             </div>
           )}
@@ -239,7 +239,7 @@ export function LoginScreen({ initialMode = "login" }: { initialMode?: "login" |
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+                className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
               />
             </div>
           )}

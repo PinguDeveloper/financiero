@@ -37,7 +37,7 @@ export function DashboardExtendedCharts({ transactions, investmentEntries }: Pro
   return (
     <div className="grid gap-6 xl:grid-cols-3">
       <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-lg shadow-black/15 xl:col-span-2">
-        <h2 className="font-display text-lg font-semibold text-white">Evolução do saldo acumulado</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Evolução do saldo acumulado</h2>
         <p className="mt-1 text-sm text-slate-500">
           Soma histórica de entradas − saídas por mês (fluxo de caixa).
         </p>
@@ -53,7 +53,7 @@ export function DashboardExtendedCharts({ transactions, investmentEntries }: Pro
                     <stop offset="100%" stopColor="#3d8bfd" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#243040" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 10 }} interval="preserveStartEnd" />
                 <YAxis
                   tick={{ fill: "#94a3b8", fontSize: 11 }}
@@ -76,7 +76,7 @@ export function DashboardExtendedCharts({ transactions, investmentEntries }: Pro
       </section>
 
       <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-lg shadow-black/15">
-        <h2 className="font-display text-lg font-semibold text-white">Investimentos por classe</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Investimentos por classe</h2>
         <p className="mt-1 text-sm text-slate-500">Total de compras (aportes) por tipo de ativo</p>
         <div className="mt-5 h-[260px] w-full min-h-[200px]">
           {byType.length === 0 ? (
@@ -108,7 +108,7 @@ export function DashboardExtendedCharts({ transactions, investmentEntries }: Pro
       </section>
 
       <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-lg shadow-black/15 xl:col-span-3">
-        <h2 className="font-display text-lg font-semibold text-white">Aportes por mês</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Aportes por mês</h2>
         <p className="mt-1 text-sm text-slate-500">Soma das compras em investimentos</p>
         <div className="mt-5 h-[240px] w-full min-h-[180px]">
           {aportes.length === 0 ? (
@@ -116,7 +116,7 @@ export function DashboardExtendedCharts({ transactions, investmentEntries }: Pro
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={aportes} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#243040" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" vertical={false} />
                 <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 10 }} />
                 <YAxis tick={{ fill: "#94a3b8", fontSize: 11 }} />
                 <Tooltip formatter={(v: number) => formatBRL(v)} {...chartTooltipDark} />

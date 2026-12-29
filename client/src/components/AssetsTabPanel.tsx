@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { InvestmentEntry } from "../types";
 import * as api from "../lib/api";
 import { buildInvestmentPositions } from "../lib/investmentPositions";
-import { allCatalogTickers } from "../data/b3TickerCatalog";
+import { allCatalogTickers, B3_TICKER_CATALOG } from "../data/b3TickerCatalog";
 
 function normalizeTicker(raw: string): string {
   return raw.trim().toUpperCase().replace(/\s+/g, "");
@@ -38,6 +38,11 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [addInput, setAddInput] = useState("");
+  const [query, setQuery] = useState("");
+  const [kind, setKind] = useState("Todos");
+  const matches = (ticker: string) =>
+    ticker.includes(query.trim().toUpperCase()) &&
+    (kind === "Todos" || (B3_TICKER_CATALOG[kind] ?? []).includes(ticker));
   const [busy, setBusy] = useState(false);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [logoCache, setLogoCache] = useState<Record<string, string | null>>({});
@@ -141,8 +146,16 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
 
   return (
     <div className="flex flex-col gap-10">
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <input aria-label="Filtrar ativos" placeholder="Filtrar por ticker" value={query} onChange={(e) => setQuery(e.target.value)} className="rounded-xl border border-surface-border bg-surface-raised px-3 py-2 text-sm text-ink" />
+        {["Todos", "Ações", "FIIs", "ETFs", "BDRs", "Criptoativos"].map((k) => (
+          <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${kind === k ? "bg-accent text-white" : "border border-surface-border text-slate-300"}`}>
+            {k}
+          </button>
+        ))}
+      </div>
       <div>
-        <h2 className="font-display text-xl font-bold text-white">Ativos e análises</h2>
+        <h2 className="font-display text-xl font-bold text-ink">Ativos e análises</h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-400">
           Acompanhe tickers na watchlist e abra a análise completa (cotação, dividendos, Atlas Score).
           Páginas públicas também funcionam sem login — ex.:{" "}
@@ -160,7 +173,7 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
       ) : null}
 
       <section className="rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-md shadow-black/15">
-        <h3 className="font-display text-base font-semibold text-white">Adicionar à watchlist</h3>
+        <h3 className="font-display text-base font-semibold text-ink">Adicionar à watchlist</h3>
         <p className="mt-1 text-xs text-slate-500">Tickers da B3 e ETFs listados (4 a 12 caracteres).</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <div className="relative min-w-0 flex-1">
@@ -178,7 +191,7 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
                 if (e.key === "Escape") setSuggestOpen(false);
               }}
               placeholder="Ex.: ITUB4"
-              className="w-full rounded-xl border border-surface-border bg-surface px-4 py-3 font-mono text-white outline-none ring-accent/30 focus:ring-2"
+              className="w-full rounded-xl border border-surface-border bg-surface px-4 py-3 font-mono text-ink outline-none ring-accent/30 focus:ring-2"
               disabled={busy}
             />
 
@@ -192,7 +205,7 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
                     <button
                       type="button"
                       onClick={() => pickTicker(ticker)}
-                      className="flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm text-slate-300 hover:bg-surface hover:text-white"
+                      className="flex w-full items-center gap-3 px-3 py-2 text-left font-mono text-sm text-slate-300 hover:bg-surface hover:text-ink"
                     >
                       <TickerThumb ticker={ticker} url={logoCache[ticker]} />
                       <span>{ticker}</span>
@@ -221,7 +234,7 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
       </section>
 
       <section className="rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-md shadow-black/15">
-        <h3 className="font-display text-base font-semibold text-white">
+        <h3 className="font-display text-base font-semibold text-ink">
           Minha watchlist{" "}
           <span className="text-sm font-normal text-slate-500">({watchlist.length})</span>
         </h3>
@@ -233,7 +246,7 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
           </p>
         ) : (
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {watchlist.map((ticker) => (
+            {watchlist.filter(matches).map((ticker) => (
               <li
                 key={ticker}
                 className="flex items-center justify-between gap-3 rounded-xl border border-surface-border bg-surface px-4 py-3"
@@ -247,7 +260,7 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/ativos/${ticker}`}
-                    className="rounded-lg border border-surface-border px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white"
+                    className="rounded-lg border border-surface-border px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-ink"
                   >
                     Análise
                   </Link>
@@ -269,14 +282,14 @@ export function AssetsTabPanel({ investmentEntries }: Props) {
 
       {portfolioTickers.length > 0 ? (
         <section className="rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-md shadow-black/15">
-          <h3 className="font-display text-base font-semibold text-white">Da sua carteira</h3>
+          <h3 className="font-display text-base font-semibold text-ink">Da sua carteira</h3>
           <p className="mt-1 text-xs text-slate-500">Posições abertas registradas em Investimentos.</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {portfolioTickers.map((ticker) => (
+            {portfolioTickers.filter(matches).map((ticker) => (
               <Link
                 key={ticker}
                 href={`/ativos/${ticker}`}
-                className="rounded-lg border border-surface-border bg-surface px-3 py-2 font-mono text-sm font-semibold text-slate-300 transition hover:border-accent/40 hover:text-white"
+                className="rounded-lg border border-surface-border bg-surface px-3 py-2 font-mono text-sm font-semibold text-slate-300 transition hover:border-accent/40 hover:text-ink"
               >
                 {ticker}
               </Link>

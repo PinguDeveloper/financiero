@@ -78,24 +78,24 @@ export function LandingPage() {
     <div className="min-h-screen bg-surface text-slate-200">
       <header className="border-b border-surface-border bg-surface/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
-          <Link href="/" className="font-display text-lg font-bold text-white">
+          <Link href="/" className="font-display text-lg font-bold text-ink">
             Atlas Invest
           </Link>
           <nav className="flex items-center gap-3 sm:gap-6">
-            <a href="#sobre" className="hidden text-sm text-slate-400 hover:text-white sm:inline">
+            <a href="#sobre" className="hidden text-sm text-slate-400 hover:text-ink sm:inline">
               Quem somos
             </a>
-            <a href="#beneficios" className="hidden text-sm text-slate-400 hover:text-white sm:inline">
+            <a href="#beneficios" className="hidden text-sm text-slate-400 hover:text-ink sm:inline">
               Benefícios
             </a>
-            <a href="#planos" className="hidden text-sm text-slate-400 hover:text-white sm:inline">
+            <a href="#planos" className="hidden text-sm text-slate-400 hover:text-ink sm:inline">
               Planos
             </a>
             {ready && loggedIn ? (
               <>
                 <Link
                   href="/app"
-                  className="hidden rounded-xl border border-surface-border px-4 py-2 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-white sm:inline"
+                  className="hidden rounded-xl border border-surface-border px-4 py-2 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-ink sm:inline"
                 >
                   Meu painel
                 </Link>
@@ -105,7 +105,7 @@ export function LandingPage() {
               <>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-surface-border px-4 py-2 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-white"
+                  className="rounded-xl border border-surface-border px-4 py-2 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-ink"
                 >
                   Entrar
                 </Link>
@@ -132,7 +132,7 @@ export function LandingPage() {
         >
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">
 Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
-          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-white sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
             Organize seu dinheiro com clareza e confiança
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-400">
@@ -149,7 +149,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
             {!loggedIn ? (
               <Link
                 href="/login"
-                className="rounded-xl border border-surface-border bg-surface-raised px-8 py-3.5 text-base font-semibold text-slate-300 hover:border-slate-500 hover:text-white"
+                className="rounded-xl border border-surface-border bg-surface-raised px-8 py-3.5 text-base font-semibold text-slate-300 hover:border-slate-500 hover:text-ink"
               >
                 Já tenho conta
               </Link>
@@ -160,7 +160,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
 
       <section id="sobre" className="border-t border-surface-border bg-surface-raised/50 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">Quem somos</h2>
+          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Quem somos</h2>
           <p className="mt-6 max-w-3xl text-slate-400 leading-relaxed">
             Somos uma plataforma focada em ajudar pessoas e pequenos negócios a enxergar para onde
             vai o dinheiro — sem complicação. O Atlas Invest nasceu da necessidade de ter um painel
@@ -171,7 +171,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
 
       <section id="beneficios" className="py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">Benefícios</h2>
+          <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Benefícios</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {BENEFITS.map((b, i) => (
               <motion.div
@@ -182,7 +182,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
                 transition={{ delay: i * 0.05 }}
                 className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6"
               >
-                <h3 className="font-display text-lg font-semibold text-white">{b.title}</h3>
+                <h3 className="font-display text-lg font-semibold text-ink">{b.title}</h3>
                 <p className="mt-2 text-sm text-slate-400">{b.text}</p>
               </motion.div>
             ))}
@@ -192,7 +192,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
 
       <section id="planos" className="border-t border-surface-border bg-surface-raised/30 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="text-center font-display text-2xl font-bold text-white sm:text-3xl">
+          <h2 className="text-center font-display text-2xl font-bold text-ink sm:text-3xl">
             Planos
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-slate-400">
@@ -212,9 +212,9 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
                       : "border-surface-border bg-surface-raised"
                   }`}
                 >
-                  <h3 className="font-display text-xl font-bold text-white">{plan.name}</h3>
+                  <h3 className="font-display text-xl font-bold text-ink">{plan.name}</h3>
                   <div className="mt-4">
-                    <p className="text-3xl font-bold text-white">{plan.price}</p>
+                    <p className="text-3xl font-bold text-ink">{plan.price}</p>
                     <p className="mt-1 text-sm text-slate-500">{plan.period}</p>
                   </div>
                   <ul className="mt-6 flex-1 space-y-3 text-sm text-slate-400">
@@ -233,7 +233,7 @@ Atlas Invest | Controle Financeiro Pessoal e Investimentos          </p>
                     className={`mt-6 block rounded-xl py-3 text-center text-sm font-semibold transition ${
                       plan.highlight
                         ? "bg-accent text-white hover:opacity-90"
-                        : "border border-surface-border text-slate-300 hover:border-slate-500 hover:text-white"
+                        : "border border-surface-border text-slate-300 hover:border-slate-500 hover:text-ink"
                     }`}
                   >
                     {cta.label}

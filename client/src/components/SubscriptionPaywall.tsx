@@ -17,7 +17,7 @@ export function SubscriptionPaywall({
         className="my-8 w-full max-w-lg rounded-2xl border border-surface-border bg-surface-raised p-8 shadow-2xl"
       >
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Assinatura</p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-white">
+        <h2 className="mt-2 font-display text-2xl font-bold text-ink">
           {subscription?.status === "trial"
             ? "Seu teste gratuito terminou"
             : "Continue usando o Atlas Invest"}

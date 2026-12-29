@@ -21,7 +21,7 @@ export function TransactionTable({ rows, onRemove }: Props) {
   return (
     <section className="card-interactive overflow-hidden rounded-2xl border border-surface-border bg-surface-raised shadow-lg shadow-black/10">
       <div className="border-b border-surface-border px-6 py-5">
-        <h2 className="font-display text-lg font-semibold text-white">Lançamentos</h2>
+        <h2 className="font-display text-lg font-semibold text-ink">Lançamentos</h2>
         <p className="text-sm text-slate-500">Do mais recente ao mais antigo</p>
       </div>
 
@@ -44,7 +44,7 @@ export function TransactionTable({ rows, onRemove }: Props) {
                 {formatISODateToBR(t.date)}
               </span>
             </div>
-            <p className="mt-2 text-sm font-medium text-white">{t.description}</p>
+            <p className="mt-2 text-sm font-medium text-ink">{t.description}</p>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span>{t.category}</span>
               {t.installmentRef ? (
@@ -101,7 +101,7 @@ export function TransactionTable({ rows, onRemove }: Props) {
                     {t.type === "income" ? "Entrada" : "Saída"}
                   </span>
                 </td>
-                <td className="max-w-[280px] px-6 py-4 text-white">
+                <td className="max-w-[280px] px-6 py-4 text-ink">
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <span className="min-w-0 truncate">{t.description}</span>
                     {t.installmentRef ? (

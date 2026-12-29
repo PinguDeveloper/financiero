@@ -1,3 +1,4 @@
+import { maskMoney } from "../lib/masks";
 import { FormEvent, useState } from "react";
 import type { SavingsBox } from "../types";
 import { formatBRL } from "../lib/format";
@@ -45,7 +46,7 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) 
 
   return (
     <section className="rounded-2xl border border-surface-border bg-surface-raised p-5">
-      <h2 className="font-display text-lg font-semibold text-white">Caixinhas</h2>
+      <h2 className="font-display text-lg font-semibold text-ink">Caixinhas</h2>
       <p className="mt-1 text-sm text-slate-400">
         Reservas separadas (Nubank, Inter, poupança…). Depois de criar, use &quot;Adicionar valor&quot; para
         incrementar o saldo.
@@ -64,7 +65,7 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) 
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="font-medium text-white">{box.name}</p>
+                <p className="font-medium text-ink">{box.name}</p>
                 <p className="mt-1 font-display text-xl font-bold tabular-nums text-income">
                   {formatBRL(box.balance)}
                 </p>
@@ -81,11 +82,11 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) 
               <input
                 value={depositById[box.id] ?? ""}
                 onChange={(e) =>
-                  setDepositById((prev) => ({ ...prev, [box.id]: e.target.value }))
+                  setDepositById((prev) => ({ ...prev, [box.id]: maskMoney(e.target.value) }))
                 }
                 placeholder="Valor a adicionar"
                 inputMode="decimal"
-                className="min-w-0 flex-1 rounded-lg border border-surface-border bg-surface-raised px-3 py-2 text-sm text-white"
+                className="min-w-0 flex-1 rounded-lg border border-surface-border bg-surface-raised px-3 py-2 text-sm text-ink"
               />
               <button
                 type="button"
@@ -105,14 +106,14 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) 
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Nome da nova caixinha"
-          className="min-w-[140px] flex-1 rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-white"
+          className="min-w-[140px] flex-1 rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-ink"
         />
         <input
           value={balance}
-          onChange={(e) => setBalance(e.target.value)}
+          onChange={(e) => setBalance(maskMoney(e.target.value))}
           placeholder="Saldo inicial (R$)"
           inputMode="decimal"
-          className="w-36 rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-white"
+          className="w-36 rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-ink"
         />
         <button
           type="submit"

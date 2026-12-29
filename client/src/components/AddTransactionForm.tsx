@@ -1,3 +1,4 @@
+import { maskMoney } from "../lib/masks";
 import { FormEvent, useState } from "react";
 import type { TransactionType } from "../types";
 import { DateInputBR } from "./DateInputBR";
@@ -49,7 +50,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
 
   return (
     <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-5">
-      <h2 className="font-display text-lg font-semibold text-white">Novo lançamento</h2>
+      <h2 className="font-display text-lg font-semibold text-ink">Novo lançamento</h2>
       <form onSubmit={handleSubmit} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
         <div className="sm:col-span-2 lg:col-span-2">
           <label className="block text-xs font-medium uppercase tracking-wide text-slate-400">
@@ -65,7 +66,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
               className={`flex-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
                 type === "income"
                   ? "bg-income/20 text-income"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-400 hover:text-ink"
               }`}
             >
               Entrada
@@ -79,7 +80,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
               className={`flex-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
                 type === "expense"
                   ? "bg-expense/20 text-expense"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-400 hover:text-ink"
               }`}
             >
               Saída
@@ -94,9 +95,9 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             required
             inputMode="decimal"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={(e) => setAmount(maskMoney(e.target.value))}
             placeholder="0,00"
-            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           />
         </div>
         <div className="lg:col-span-3">
@@ -107,7 +108,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Ex.: Supermercado, aluguel…"
-            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           />
         </div>
         <div className="lg:col-span-2">
@@ -117,7 +118,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           >
             {cats.map((c) => (
               <option key={c} value={c}>
@@ -134,7 +135,7 @@ export function AddTransactionForm({ categories, onAdd }: Props) {
             value={date}
             onChange={setDate}
             required
-            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-white outline-none ring-accent/40 focus:border-accent focus:ring-2"
+            className="mt-1.5 w-full rounded-xl border border-surface-border bg-surface px-3 py-2.5 text-ink outline-none ring-accent/40 focus:border-accent focus:ring-2"
           />
         </div>
         <div className="sm:col-span-2 lg:col-span-1">

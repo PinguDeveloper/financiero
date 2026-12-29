@@ -8,17 +8,12 @@ export default {
         display: ["Outfit", "system-ui", "sans-serif"],
       },
       colors: {
-        surface: {
-          DEFAULT: "#0f1422",
-          raised: "#171e30",
-          border: "#29334a",
-        },
-        accent: {
-          DEFAULT: "#6d5ce8",
-          muted: "#a99cff",
-        },
-        income: "#34d399",
-        expense: "#f87171",
+        surface: { DEFAULT: "rgb(var(--bg) / <alpha-value>)", raised: "rgb(var(--card) / <alpha-value>)", border: "rgb(var(--line) / <alpha-value>)" },
+        accent: { DEFAULT: "#6d5ce8", muted: "#a99cff" },
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        slate: { 100: "rgb(var(--s100) / <alpha-value>)", 200: "rgb(var(--s200) / <alpha-value>)", 300: "rgb(var(--s300) / <alpha-value>)", 400: "rgb(var(--s400) / <alpha-value>)", 500: "rgb(var(--s500) / <alpha-value>)", 600: "rgb(var(--s600) / <alpha-value>)", 700: "rgb(var(--s700) / <alpha-value>)", 800: "rgb(var(--s800) / <alpha-value>)", 900: "rgb(var(--s900) / <alpha-value>)" },
+        income: "rgb(var(--income) / <alpha-value>)",
+        expense: "rgb(var(--expense) / <alpha-value>)",
       },
       keyframes: {
         "fade-in": {

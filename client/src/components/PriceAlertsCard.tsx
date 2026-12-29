@@ -1,3 +1,4 @@
+import { maskMoney, maskTicker } from "../lib/masks";
 import { useEffect, useState } from "react";
 import { request } from "../lib/api";
 import { formatBRL } from "../lib/format";
@@ -8,7 +9,7 @@ type Alert = { id: string; ticker: string; target: number; direction: "below" | 
 const toBytes = (key: string) =>
   Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
-const field = "rounded-lg border border-surface-border bg-surface px-3 py-2 text-white";
+const field = "rounded-lg border border-surface-border bg-surface px-3 py-2 text-ink";
 
 export function PriceAlertsCard() {
   const [alerts, setAlerts] = useState<Alert[]>([]);
@@ -62,18 +63,18 @@ export function PriceAlertsCard() {
   return (
     <section className="mb-6 rounded-xl border border-surface-border bg-surface-raised p-5 text-sm text-slate-300">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-white">Alertas de preço</h2>
-        <button type="button" onClick={enable} className="rounded-lg border border-accent px-3 py-2 text-white">
+        <h2 className="text-base font-semibold text-ink">Alertas de preço</h2>
+        <button type="button" onClick={enable} className="rounded-lg border border-accent px-3 py-2 text-ink">
           Ativar notificações neste aparelho
         </button>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <input aria-label="Ticker" placeholder="PSSA3" value={ticker} onChange={(e) => setTicker(e.target.value.toUpperCase())} className={`${field} w-28`} />
+        <input aria-label="Ticker" placeholder="PSSA3" value={ticker} onChange={(e) => setTicker(maskTicker(e.target.value))} className={`${field} w-28`} />
         <select aria-label="Condição" value={direction} onChange={(e) => setDirection(e.target.value as Alert["direction"])} className={field}>
           <option value="below">cair até</option>
           <option value="above">subir até</option>
         </select>
-        <input aria-label="Preço alvo" placeholder="Preço alvo (R$)" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} className={`${field} w-40`} />
+        <input aria-label="Preço alvo" placeholder="Preço alvo (R$)" inputMode="decimal" value={target} onChange={(e) => setTarget(maskMoney(e.target.value))} className={`${field} w-40`} />
         <button type="button" onClick={create} className="rounded-lg bg-accent px-4 py-2 font-medium text-white">Criar alerta</button>
       </div>
       {message ? <p className="mt-3">{message}</p> : null}
@@ -81,7 +82,7 @@ export function PriceAlertsCard() {
         {alerts.map((a) => (
           <li key={a.id} className="flex items-center justify-between py-2">
             <span>
-              <b className="text-white">{a.ticker}</b> {a.direction === "below" ? "cair até" : "subir até"} {formatBRL(a.target)}
+              <b className="text-ink">{a.ticker}</b> {a.direction === "below" ? "cair até" : "subir até"} {formatBRL(a.target)}
               {a.triggeredAt ? " · avisado" : ""}
             </span>
             <button type="button" className="text-expense" onClick={() => run(async () => { await request(`/api/alerts/${a.id}`, { method: "DELETE" }); await load(); })}>

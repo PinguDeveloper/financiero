@@ -47,7 +47,7 @@ export function ChartsSection({ filtered, investmentEntries, selectedMonth }: Pr
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-lg shadow-black/10">
-        <h2 className="font-display text-lg font-semibold text-white">
+        <h2 className="font-display text-lg font-semibold text-ink">
           Despesas por categoria
         </h2>
         <p className="mt-1 text-sm text-slate-500">No período selecionado</p>
@@ -87,14 +87,14 @@ export function ChartsSection({ filtered, investmentEntries, selectedMonth }: Pr
       </section>
 
       <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-lg shadow-black/10">
-        <h2 className="font-display text-lg font-semibold text-white">
+        <h2 className="font-display text-lg font-semibold text-ink">
           Fluxo no mês
         </h2>
         <p className="mt-1 text-sm text-slate-500">Entradas e saídas por dia</p>
         <div className="mt-5 h-[min(280px,50vw)] min-h-[220px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={flow} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#243040" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" vertical={false} />
               <XAxis dataKey="day" tick={{ fill: "#94a3b8", fontSize: 11 }} />
               <YAxis
                 tick={{ fill: "#94a3b8", fontSize: 11 }}
@@ -141,13 +141,13 @@ export function IncomeByCategoryMini({
   if (data.length === 0) return null;
   return (
     <section className="card-interactive rounded-2xl border border-surface-border bg-surface-raised p-6 shadow-lg shadow-black/10">
-      <h2 className="font-display text-lg font-semibold text-white">
+      <h2 className="font-display text-lg font-semibold text-ink">
         Entradas por categoria
       </h2>
       <div className="mt-5 h-[min(220px,45vw)] min-h-[180px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ left: 8, right: 16 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#243040" horizontal={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--line))" horizontal={false} />
             <XAxis type="number" hide />
             <YAxis
               type="category"

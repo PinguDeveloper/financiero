@@ -67,14 +67,14 @@ export function PriceCeilingCard({ ticker, isFii }: { ticker: string; isFii: boo
   return (
     <div className="mt-5 rounded-lg border border-accent/35 bg-accent/10 px-4 py-3 text-sm text-slate-300">
       <div className="flex items-center justify-between gap-3">
-        <span className="font-medium text-white">Preço teto de {ticker}</span>
+        <span className="font-medium text-ink">Preço teto de {ticker}</span>
         <label className="flex items-center gap-2 text-xs">
           Retorno desejado (% ao ano)
           <input
             value={rateStr}
             onChange={(e) => setRateStr(e.target.value)}
             inputMode="decimal"
-            className="w-16 rounded-md border border-surface-border bg-surface px-2 py-1 text-white"
+            className="w-16 rounded-md border border-surface-border bg-surface px-2 py-1 text-ink"
           />
         </label>
       </div>
@@ -84,7 +84,7 @@ export function PriceCeilingCard({ ticker, isFii }: { ticker: string; isFii: boo
 
       {status === "ok" ? (
         <>
-          <p className="mt-2 text-2xl font-bold tabular-nums text-white">
+          <p className="mt-2 text-2xl font-bold tabular-nums text-ink">
             {ceiling ? formatBRL(ceiling) : "Não calculável"}
           </p>
           {ceiling && price ? (
