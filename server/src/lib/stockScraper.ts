@@ -170,6 +170,24 @@ async function scrapeInvestidor10(ticker: string): Promise<StockIndicators | nul
         if (preco == null) preco = parseDecimalBR($(el).text());
       });
 
+      // Cada bloco traz também médias de "Setor": lê só o que vem antes delas,
+      // e esse valor prevalece sobre as leituras genéricas acima.
+      const own = (label: string): number | null => {
+        const pattern = new RegExp(`^(?:${label})(?![\\wÀ-ÿ/]).*?(-?\\d{1,3}(?:\\.\\d{3})*,\\d+)`, "i");
+        for (const el of $("._card, .cell").toArray()) {
+          const text = $(el).text().replace(/\s+/g, " ").trim().split(/(?:Sub)?setor|Segmento/i)[0] ?? "";
+          const match = pattern.exec(text);
+          if (match) return parseDecimalBR(match[1]);
+        }
+        return null;
+      };
+      pl = own("P/L") ?? pl;
+      pvp = own("P/VP") ?? pvp;
+      roe = own("ROE") ?? roe;
+      roic = own("ROIC") ?? roic;
+      dividendYield = own("DY|Dividend Yield") ?? dividendYield;
+      margemLiquida = own("Margem Líquida") ?? margemLiquida;
+
       if (pl == null && pvp == null && roe == null && dividendYield == null) continue;
 
       console.log(`[stockScraper] Investidor10 ${t} parsed: pl=${pl} pvp=${pvp} roe=${roe} dy=${dividendYield}`);
