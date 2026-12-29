@@ -2,23 +2,9 @@ import { useEffect, useState } from "react";
 import { apiBase, type AssetAnalysis } from "../lib/assetAnalysis";
 import { formatBRL } from "../lib/format";
 import { parseDecimalBR } from "../lib/parseDecimal";
+import { analyzeDividends, analyzeGraham } from "../lib/priceCeiling";
 
-/** Dividendo anual por cota: média de 4 anos fechados (ações) ou últimos 12 meses. */
-function annualDividend(a: AssetAnalysis, useAverage: boolean) {
-  const year = new Date().getFullYear();
-  if (useAverage && a.dividends.some((d) => Number(d.date.slice(0, 4)) <= year - 4)) {
-    const sum = a.dividends
-      .filter((d) => {
-        const y = Number(d.date.slice(0, 4));
-        return y >= year - 4 && y < year;
-      })
-      .reduce((s, d) => s + d.amount, 0);
-    if (sum > 0) return { value: sum / 4, basis: `média de ${year - 4} a ${year - 1}` };
-  }
-  const dy = a.indicators.find((i) => i.key === "dy")?.value ?? a.dividendYield12m;
-  if (!a.price || !dy || dy <= 0) return null;
-  return { value: (a.price * dy) / 100, basis: "apenas os últimos 12 meses" };
-}
+const date = (iso: string) => iso.slice(0, 10).split("-").reverse().join("/");
 
 export function PriceCeilingCard({ ticker, isFii }: { ticker: string; isFii: boolean }) {
   const [asset, setAsset] = useState<AssetAnalysis | null>(null);
@@ -30,13 +16,9 @@ export function PriceCeilingCard({ ticker, isFii }: { ticker: string; isFii: boo
   useEffect(() => {
     const ctrl = new AbortController();
     setStatus("loading");
-    setAsset(null);
     const id = window.setTimeout(async () => {
       try {
-        const res = await fetch(
-          `${apiBase()}/api/public/assets/${encodeURIComponent(ticker)}?range=5y`,
-          { signal: ctrl.signal }
-        );
+        const res = await fetch(`${apiBase()}/api/public/assets/${encodeURIComponent(ticker)}?range=max`, { signal: ctrl.signal });
         if (!res.ok) throw new Error();
         setAsset((await res.json()) as AssetAnalysis);
         setStatus("ok");
@@ -50,59 +32,69 @@ export function PriceCeilingCard({ ticker, isFii }: { ticker: string; isFii: boo
     };
   }, [ticker]);
 
-  const rate = parseDecimalBR(rateStr);
-  const dividend = asset ? annualDividend(asset, !isFii) : null;
-  const ceiling = dividend && rate && rate > 0 ? dividend.value / (rate / 100) : null;
+  if (status !== "ok" || !asset) {
+    return <p className="mt-5 text-sm text-slate-300">{status === "error" ? "Não foi possível buscar os dados." : "Calculando preço teto…"}</p>;
+  }
 
-  const indicator = (...keys: string[]) =>
-    asset?.indicators.find((i) => keys.includes(i.key))?.value ?? null;
-  const pl = indicator("pl", "pe");
-  const pvp = indicator("pvp");
-  const price = asset?.price ?? null;
-  const graham =
-    !isFii && price && pl && pl > 0 && pvp && pvp > 0
-      ? Math.sqrt(22.5 * (price / pl) * (price / pvp))
-      : null;
+  const rate = parseDecimalBR(rateStr);
+  const div = analyzeDividends(asset);
+  const bazin = div && rate && rate > 0 ? div.projected / (rate / 100) : null;
+  const graham = isFii ? null : analyzeGraham(asset, div?.avg12 ?? 0);
+  const available = [bazin, graham?.value ?? null].filter((v): v is number => v != null);
+  const final = available.length ? Math.min(...available) : null;
+  const money = (v: number | null) => (v == null ? "Não calculável" : formatBRL(v));
 
   return (
     <div className="mt-5 rounded-lg border border-accent/35 bg-accent/10 px-4 py-3 text-sm text-slate-300">
       <div className="flex items-center justify-between gap-3">
         <span className="font-medium text-ink">Preço teto de {ticker}</span>
         <label className="flex items-center gap-2 text-xs">
-          Retorno desejado (% ao ano)
-          <input
-            value={rateStr}
-            onChange={(e) => setRateStr(e.target.value)}
-            inputMode="decimal"
-            className="w-16 rounded-md border border-surface-border bg-surface px-2 py-1 text-ink"
-          />
+          Dividend yield desejado (%)
+          <input value={rateStr} onChange={(e) => setRateStr(e.target.value)} inputMode="decimal" className="w-16 rounded-md border border-surface-border bg-surface px-2 py-1 text-ink" />
         </label>
       </div>
 
-      {status === "loading" ? <p className="mt-2">Buscando indicadores…</p> : null}
-      {status === "error" ? <p className="mt-2">Não foi possível buscar os dados deste ativo.</p> : null}
-
-      {status === "ok" ? (
-        <>
-          <p className="mt-2 text-2xl font-bold tabular-nums text-ink">
-            {ceiling ? formatBRL(ceiling) : "Não calculável"}
-          </p>
-          {ceiling && price ? (
-            <p className={price <= ceiling ? "text-income" : "text-expense"}>
-              Preço atual {formatBRL(price)}, {price <= ceiling ? "abaixo" : "acima"} do teto
-            </p>
-          ) : null}
-          {dividend ? (
-            <p className="mt-1 text-xs text-slate-400">
-              Dividendo anual de {formatBRL(dividend.value)} por cota ({dividend.basis}).
-            </p>
-          ) : null}
-          {graham ? <p className="mt-2">Referência de Graham: {formatBRL(graham)}</p> : null}
-          <p className="mt-2 text-xs text-slate-400">
-            Estimativa baseada em dados passados. Não é recomendação de compra.
-          </p>
-        </>
+      <p className="mt-3 text-xs">Teto conservador</p>
+      <p className="text-2xl font-bold text-ink">{money(final)}</p>
+      {final == null ? <p>Dados insuficientes para um preço teto confiável.</p> : null}
+      {final != null && available.length === 1 && !isFii ? <p className="text-xs">Baseado em apenas um método.</p> : null}
+      {final != null && asset.price ? (
+        <p className={asset.price <= final ? "text-income" : "text-expense"}>
+          Preço atual {formatBRL(asset.price)}, {asset.price <= final ? "abaixo" : "acima"} do teto
+        </p>
       ) : null}
+
+      <dl className="mt-3 space-y-1">
+        <div className="flex justify-between"><dt>Bazin (dividendos)</dt><dd className="text-ink">{money(bazin)}</dd></div>
+        {graham ? <div className="flex justify-between"><dt>Graham</dt><dd className="text-ink">{money(graham.value)}</dd></div> : null}
+      </dl>
+      {graham?.reason ? <p className="text-xs text-slate-400">{graham.reason}</p> : null}
+
+      <details className="mt-3 text-xs text-slate-400">
+        <summary className="cursor-pointer text-accent">Como foi calculado</summary>
+        {div ? (
+          <>
+            <p className="mt-2">Proventos brutos por ação, pela data ex (acima de {formatBRL(div.cap)} no ano é tratado como não recorrente):</p>
+            <ul>
+              {div.years.map((y) => (
+                <li key={y.year}>{y.year}: {formatBRL(y.total)}{y.total > y.used ? `, considerado ${formatBRL(y.used)}` : ""}</li>
+              ))}
+            </ul>
+            <p className="mt-1">Média ajustada: {formatBRL(div.average)} · Últimos 12 meses: {formatBRL(div.avg12)} · Média anual de 24 meses: {formatBRL(div.avg24)}</p>
+            <p>Dividendo projetado (o menor dos três, com o mesmo limite): {formatBRL(div.projected)}. Bazin = projetado ÷ {rateStr}%.</p>
+          </>
+        ) : (
+          <p className="mt-2">Bazin exige 3 anos completos de proventos e pagamento nos últimos 12 meses.</p>
+        )}
+        {graham?.value != null && graham.lpa && graham.vpa ? (
+          <p className="mt-1">Graham = √(22,5 × LPA {formatBRL(graham.lpa)} × VPA {formatBRL(graham.vpa)}). LPA e VPA derivados de preço, P/L e P/VP.</p>
+        ) : null}
+        <p className="mt-1">O teto conservador é o menor entre os métodos calculáveis.</p>
+      </details>
+
+      <p className="mt-2 text-xs text-slate-400">
+        Consulta em {date(asset.updatedAt)}{asset.lastDividend ? ` · último provento ex em ${date(asset.lastDividend.date)}` : ""}. Fontes: Yahoo Finance, Brapi e sites de indicadores. Não é recomendação de compra.
+      </p>
     </div>
   );
 }
