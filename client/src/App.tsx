@@ -1,3 +1,4 @@
+import { FairPriceCalculator } from "./components/FairPriceCalculator";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Icon } from "./components/Icon";
@@ -264,7 +265,12 @@ function FinanceShell() {
                 </div>
               )}
 
-              {tab === "alertas" && <PriceAlertsCard />}
+              {tab === "alertas" && (
+                <>
+                  <PriceAlertsCard />
+                  <FairPriceCalculator />
+                </>
+              )}
 
               {tab === "parcelas" && (
                 <InstallmentsPanel

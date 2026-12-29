@@ -6,7 +6,6 @@ import * as api from "../lib/api";
 import { parseDecimalBR, roundMoney } from "../lib/parseDecimal";
 import { mergeTickerSuggestions } from "../data/b3TickerCatalog";
 import { DateInputBR } from "./DateInputBR";
-import { PriceCeilingCard } from "./PriceCeilingCard";
 import { createPortal } from "react-dom";
 
 function TickerThumb({
@@ -508,10 +507,6 @@ export function InvestmentAddModal({
                   <p className="mt-1 text-xs text-zinc-400">Corretagem, taxas ou emolumentos.</p>
                 </div>
               </div>
-
-              {(assetType === "Ações" || assetType === "FIIs") && negocioTickerKey.length >= 5 ? (
-                <PriceCeilingCard ticker={negocioTickerKey} isFii={assetType === "FIIs"} />
-              ) : null}
 
               <div className="mt-5 rounded-lg bg-slate-700/50 px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
