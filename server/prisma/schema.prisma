@@ -10,6 +10,8 @@ datasource db {
 }
 
 model User {
+  priceAlerts        PriceAlert[]
+  pushSubscriptions  PushSubscription[]
   id                 String               @id @default(uuid())
   email              String               @unique
   passwordHash       String
@@ -170,5 +172,29 @@ model WatchlistItem {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, ticker])
+  @@index([userId])
+}
+
+model PriceAlert {
+  id          String    @id @default(uuid())
+  userId      String
+  ticker      String
+  target      Float
+  direction   String
+  triggeredAt DateTime?
+  createdAt   DateTime  @default(now())
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PushSubscription {
+  id       String @id @default(uuid())
+  userId   String
+  endpoint String @unique
+  p256dh   String
+  auth     String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }

@@ -50,7 +50,7 @@ async function parseError(res: Response): Promise<string> {
   return res.statusText || "Erro na requisição";
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const hasBody = init?.body != null && init.body !== "";
   const bearer = getStoredAccessToken();
   const r = await fetch(`${base}${path}`, {

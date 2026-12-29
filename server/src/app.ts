@@ -6,6 +6,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { apiRouter } from "./routes/api.js";
+import { alertsRouter } from "./routes/alerts.js";
 import { authRouter } from "./routes/auth.js";
 import { billingRouter, handleStripeWebhook } from "./routes/billing.js";
 import { publicMarketRouter } from "./routes/publicMarket.js";
@@ -66,6 +67,7 @@ export function createApp() {
   app.use("/auth", authRouter);
   app.use("/api/public", publicMarketRouter);
   app.use("/api/billing", billingRouter);
+  app.use("/api/alerts", alertsRouter);
   app.use("/api", apiRouter);
 
   const distRaw =

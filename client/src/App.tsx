@@ -10,6 +10,7 @@ import { DashboardExtendedCharts } from "./components/DashboardExtendedCharts";
 import { DashboardInsights } from "./components/DashboardInsights";
 import { InstallmentsPanel } from "./components/InstallmentsPanel";
 import { AssetsTabPanel } from "./components/AssetsTabPanel";
+import { PriceAlertsCard } from "./components/PriceAlertsCard";
 import { InvestmentsPanel } from "./components/InvestmentsPanel";
 import { PageSkeleton } from "./components/PageSkeleton";
 import { StatCards } from "./components/StatCards";
@@ -299,7 +300,12 @@ function FinanceShell() {
                 />
               )}
 
-              {tab === "ativos" && <AssetsTabPanel investmentEntries={investmentEntries} />}
+              {tab === "ativos" && (
+                <>
+                  <PriceAlertsCard />
+                  <AssetsTabPanel investmentEntries={investmentEntries} />
+                </>
+              )}
 
               {tab === "assinatura" && (
                 <SubscriptionPanel
