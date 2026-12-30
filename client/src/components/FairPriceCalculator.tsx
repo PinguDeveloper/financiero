@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiBase, type AssetAnalysis } from "../lib/assetAnalysis";
+import { ProventosPaste } from "./ProventosPaste";
 import { formatBRL } from "../lib/format";
 import { parseDecimalBR } from "../lib/parseDecimal";
 
@@ -99,6 +100,7 @@ const dps = a.dividends
         ))}
       </div>
       {message ? <p className="mt-3 text-xs text-slate-400">{message}</p> : null}
+      <ProventosPaste key={ticker} onAverage={(v) => setForm((f) => ({ ...f, dps: toText(v) }))} />
 
       {lowest != null ? (
         <div className="mt-4 rounded-xl border border-accent/35 bg-accent/10 p-4">
