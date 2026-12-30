@@ -1,3 +1,4 @@
+import { withBolsai } from "./bolsai.js";
 import { fetchFiiIndicators, type FiiIndicators } from "./fiiScraper.js";
 import { fetchStockIndicators, fetchStockAnnualResults, type StockIndicators } from "./stockScraper.js";
 
@@ -565,7 +566,7 @@ export async function fetchAssetAnalysis(tickerRaw: string, range = "1y"): Promi
     // Scraping só para FIIs e ETFs
     (kind === "fii" || kind === "etf") ? fetchFiiIndicators(ticker) : Promise.resolve(null),
     // Scraping para ações, BDRs, US stocks
-    (kind === "stock" || kind === "bdr" || kind === "us_stock") ? fetchStockIndicators(ticker) : Promise.resolve(null),
+    (kind === "stock" || kind === "bdr" || kind === "us_stock") ? withBolsai(ticker, fetchStockIndicators(ticker)) : Promise.resolve(null),
   ]);
 
   const brapiFirst = brapiData?.results?.[0] ?? null;
