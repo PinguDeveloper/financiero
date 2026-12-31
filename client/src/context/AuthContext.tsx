@@ -38,6 +38,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
+    try {
+      if (user) localStorage.setItem("logado", "1");
+      else localStorage.removeItem("logado");
+    } catch {
+      /* sem armazenamento */
+    }
+  }, [ready, user]);
+
+  useEffect(() => {
     api.purgeLegacyStoredAuthTokens();
     let cancelled = false;
     (async () => {

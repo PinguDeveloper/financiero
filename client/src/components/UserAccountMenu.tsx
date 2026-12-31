@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuth } from "../context/AuthContext";
 
 function initials(email: string): string {
@@ -10,7 +9,6 @@ function initials(email: string): string {
 
 export function UserAccountMenu({ showAppLink }: { showAppLink?: boolean }) {
   const { user, logout } = useAuth();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -30,7 +28,13 @@ export function UserAccountMenu({ showAppLink }: { showAppLink?: boolean }) {
   async function handleLogout() {
     setOpen(false);
     await logout();
-    router.replace("/");
+    try {
+      localStorage.removeItem("logado");
+    } catch {
+      /* sem armazenamento */
+    }
+    // Recarrega na página inicial, sem passar pela tela de login.
+    window.location.assign("/");
   }
 
   return (
