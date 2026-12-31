@@ -24,7 +24,7 @@ export default function ProtectedAppPage() {
   const router = useRouter();
 
   useEffect(() => {
-    if (ready && !user) router.replace("/login");
+    if (ready && !user) router.replace("/");
   }, [ready, router, user]);
 
   if (!ready || !user) {
