@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const FEATURES = [
@@ -20,25 +21,47 @@ const primary = "rounded-full bg-accent px-7 py-3.5 font-semibold text-white tra
 const secondary = "rounded-full border border-surface-border px-7 py-3.5 font-semibold text-ink transition hover:border-accent";
 const card = "rounded-3xl border border-surface-border bg-surface-raised p-6";
 
+// Valores fictícios, só para demonstração.
+const MONTHS = [
+  ["Jul", "Julho", 5400, 4180],
+  ["Ago", "Agosto", 5600, 3890],
+  ["Set", "Setembro", 5400, 4420],
+  ["Out", "Outubro", 6100, 4050],
+  ["Nov", "Novembro", 5900, 4230],
+  ["Dez", "Dezembro", 6200, 3720],
+] as const;
+
+const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
 function Preview() {
-  const bars = [42, 58, 36, 71, 54, 86];
+  const [selected, setSelected] = useState(MONTHS.length - 1);
+  const [, month, income, expense] = MONTHS[selected]!;
+  const max = Math.max(...MONTHS.map((m) => m[2] - m[3]));
+
   return (
     <figure className="relative">
       <div aria-hidden className="absolute -inset-6 rounded-[3rem] bg-accent/20 blur-3xl" />
       <div className="relative rotate-1 rounded-[2rem] border border-surface-border bg-surface-raised p-6 shadow-2xl">
-        <p className="text-sm text-slate-400">Saldo do mês</p>
-        <p className="font-display text-4xl font-bold tabular-nums text-ink">R$ 2.480,00</p>
-        <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <p className="rounded-2xl bg-surface p-3 text-slate-400">Entradas<b className="block text-lg text-income">R$ 6.200,00</b></p>
-          <p className="rounded-2xl bg-surface p-3 text-slate-400">Saídas<b className="block text-lg text-expense">R$ 3.720,00</b></p>
+        <div aria-live="polite">
+          <p className="text-sm text-slate-400">Saldo de {month.toLowerCase()}</p>
+          <p className="font-display text-4xl font-bold tabular-nums text-ink">{brl(income - expense)}</p>
+          <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <p className="rounded-2xl bg-surface p-3 text-slate-400">Entradas<b className="block text-lg tabular-nums text-income">{brl(income)}</b></p>
+            <p className="rounded-2xl bg-surface p-3 text-slate-400">Saídas<b className="block text-lg tabular-nums text-expense">{brl(expense)}</b></p>
+          </div>
         </div>
-        <div aria-hidden className="mt-5 flex h-28 items-end gap-2">
-          {bars.map((h, i) => (
-            <span key={i} style={{ height: `${h}%` }} className={`flex-1 rounded-t-lg ${i === 5 ? "bg-accent" : "bg-accent/30"}`} />
+        <div className="mt-5 flex gap-2">
+          {MONTHS.map(([short, name, inc, exp], i) => (
+            <button key={short} type="button" onClick={() => setSelected(i)} aria-pressed={i === selected} aria-label={`Ver ${name}`} className="group flex flex-1 flex-col items-center gap-2">
+              <span className="flex h-28 w-full items-end">
+                <span style={{ height: `${((inc - exp) / max) * 100}%` }} className={`w-full rounded-t-lg transition-all ${i === selected ? "bg-accent" : "bg-accent/30 group-hover:bg-accent/60"}`} />
+              </span>
+              <span className={`text-xs ${i === selected ? "font-semibold text-ink" : "text-slate-500"}`}>{short}</span>
+            </button>
           ))}
         </div>
       </div>
-      <figcaption className="relative mt-4 text-center text-xs text-slate-500">Exemplo com valores fictícios</figcaption>
+      <figcaption className="relative mt-4 text-center text-xs text-slate-500">Clique nos meses · exemplo com valores fictícios</figcaption>
     </figure>
   );
 }
