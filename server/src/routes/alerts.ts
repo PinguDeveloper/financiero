@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../db.js";
 import { resolveMarketQuote } from "../lib/marketQuotes.js";
+import { checkDueInstallments } from "../lib/dueInstallments.js";
 import { checkPriceAlerts, vapidPublicKey } from "../lib/priceAlerts.js";
 import { requireSubscription } from "../middleware/requireSubscription.js";
 import { requireUser } from "../middleware/requireUser.js";
@@ -12,7 +13,10 @@ export const alertsRouter = Router();
 alertsRouter.get("/cron", async (req, res) => {
   const secret = process.env.CRON_SECRET;
   if (!secret || req.query.secret !== secret) return void res.status(401).json({ error: "Não autorizado" });
-  res.json({ sent: await checkPriceAlerts().catch(() => -1) });
+  res.json({
+    sent: await checkPriceAlerts().catch(() => -1),
+    parcelas: await checkDueInstallments().catch(() => -1),
+  });
 });
 
 alertsRouter.use(requireUser, requireSubscription);

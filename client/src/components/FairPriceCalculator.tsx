@@ -22,10 +22,15 @@ export function FairPriceCalculator() {
   const [ticker, setTicker] = useState("");
   const [form, setForm] = useState(EMPTY);
   const [message, setMessage] = useState("");
+  const [source, setSource] = useState("");
+  // Campos com dado automático suspeito; editar o campo libera.
+  const [suspect, setSuspect] = useState<Partial<Record<Key, string>>>({});
 
   useEffect(() => {
     setForm((f) => ({ ...f, price: "", dps: "", lpa: "", vpa: "" }));
     setMessage("");
+    setSource("");
+    setSuspect({});
     if (ticker.length < 5) return;
     const ctrl = new AbortController();
     const id = window.setTimeout(async () => {
@@ -43,12 +48,29 @@ threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
 const dps = a.dividends
   .filter((d) => new Date(d.date) >= threeYearsAgo)
   .reduce((s, d) => s + d.amount, 0) / 3;
+        const f10 = a.fundamentals;
+        const dy12 = get("dy");
+        const yearAgo = new Date();
+        yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+        const paid12 = a.dividends.filter((d) => new Date(d.date) > yearAgo).reduce((s, d) => s + d.amount, 0);
+        const flags: Partial<Record<Key, string>> = {};
+        if (a.price && dy12 && Math.abs(paid12 - (a.price * dy12) / 100) / ((a.price * dy12) / 100) > 0.1) {
+          flags.dps = "As fontes de dividendos divergem mais de 10%. Confira ou cole a tabela de proventos.";
+        }
+        if (f10?.divergences.includes("P/L")) flags.lpa = "As fontes de P/L divergem mais de 10%. Confira o LPA.";
+        if (f10?.divergences.includes("P/VP")) flags.vpa = "As fontes de P/VP divergem mais de 10%. Confira o VPA.";
+        setSuspect(flags);
+        setSource(
+          f10?.lpa != null && f10.vpa != null
+            ? `LPA e VPA: bolsai${f10.referenceDate ? `, balanço de ${f10.referenceDate.split("-").reverse().join("/")}` : ""}.`
+            : "LPA e VPA calculados por P/L e P/VP de outras fontes (bolsai indisponível)."
+        );
         setForm((f) => ({
           ...f,
           price: toText(a.price),
           dps: toText(dps || null),
-          lpa: toText(a.price && pl ? a.price / pl : null),
-          vpa: toText(a.price && pvp ? a.price / pvp : null),
+          lpa: toText(f10?.lpa ?? (a.price && pl ? a.price / pl : null)),
+          vpa: toText(f10?.vpa ?? (a.price && pvp ? a.price / pvp : null)),
         }));
         setMessage("Confira os dados com o RI da empresa: os dividendos automáticos podem vir incompletos. Você pode editar qualquer campo.");
       } catch {
@@ -75,7 +97,9 @@ const dps = a.dividends
     ["Preço justo de Graham", lpa && vpa && lpa > 0 && vpa > 0 ? Math.sqrt(22.5 * lpa * vpa) : null],
     ["Preço justo de Gordon", dps && r && r > g ? (dps * (1 + g / 100)) / ((r - g) / 100) : null],
   ];
-  const values = methods.flatMap(([, v]) => (v ? [v] : []));
+  const needs: Key[][] = [["dps"], ["lpa", "vpa"], ["dps"]];
+  const blocked = needs.map((keys) => keys.some((k) => suspect[k]));
+  const values = methods.flatMap(([, v], i) => (v && !blocked[i] ? [v] : []));
   const lowest = values.length ? Math.min(...values) : null;
 
   const margin = (value: number) => {
@@ -95,12 +119,16 @@ const dps = a.dividends
         {FIELDS.map(([key, label]) => (
           <label key={key}>
             {label}
-            <input inputMode="decimal" value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className="mt-1 w-full rounded-lg border border-surface-border bg-surface px-3 py-2 text-ink" />
+            <input inputMode="decimal" value={form[key]} onChange={(e) => { setForm({ ...form, [key]: e.target.value }); setSuspect({ ...suspect, [key]: undefined }); }} className="mt-1 w-full rounded-lg border border-surface-border bg-surface px-3 py-2 text-ink" />
           </label>
         ))}
       </div>
       {message ? <p className="mt-3 text-xs text-slate-400">{message}</p> : null}
-      <ProventosPaste key={ticker} onAverage={(v) => setForm((f) => ({ ...f, dps: toText(v) }))} />
+      {source ? <p className="mt-1 text-xs text-slate-400">{source}</p> : null}
+      {Object.values(suspect).filter(Boolean).map((text) => (
+        <p key={text} className="mt-1 text-xs text-expense">⚠ {text}</p>
+      ))}
+      <ProventosPaste key={ticker} onAverage={(v) => { setForm((f) => ({ ...f, dps: toText(v) })); setSuspect((s) => ({ ...s, dps: undefined })); }} />
 
       {lowest != null ? (
         <div className="mt-4 rounded-xl border border-accent/35 bg-accent/10 p-4">
@@ -110,11 +138,11 @@ const dps = a.dividends
         </div>
       ) : null}
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        {methods.map(([name, value]) => (
+        {methods.map(([name, value], i) => (
           <div key={name} className="rounded-xl border border-surface-border p-3">
             <p>{name}</p>
             <p className="text-xl font-bold text-ink">{value ? formatBRL(value) : "—"}</p>
-            {value ? <p className="text-xs">{margin(value)}</p> : null}
+            {value ? <p className="text-xs">{blocked[i] ? "Dado suspeito: fora do destaque" : margin(value)}</p> : null}
           </div>
         ))}
       </div>

@@ -36,6 +36,12 @@ export type AssetAnalysis = {
   segment: string | null;
   logoUrl: string | null;
   updatedAt: string;
+  fundamentals?: {
+    lpa: number | null;
+    vpa: number | null;
+    referenceDate: string | null;
+    divergences: string[];
+  } | null;
   indicators: AssetIndicator[];
   history: AssetHistoryPoint[];
   dividends: AssetDividend[];

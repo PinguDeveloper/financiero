@@ -1,4 +1,4 @@
-import { withBolsai } from "./bolsai.js";
+import { withBolsai, type FundamentalsCheck } from "./bolsai.js";
 import { fetchFiiIndicators, type FiiIndicators } from "./fiiScraper.js";
 import { fetchStockIndicators, fetchStockAnnualResults, type StockIndicators } from "./stockScraper.js";
 
@@ -53,6 +53,7 @@ export type AssetAnalysis = {
   segment: string | null;
   logoUrl: string | null;
   updatedAt: string;
+  fundamentals?: FundamentalsCheck | null;
   indicators: AssetIndicator[];
   history: AssetHistoryPoint[];
   dividends: AssetDividend[];
@@ -687,6 +688,7 @@ console.log("FII VPC:", fiiScraped?.valorPatrimonialCota, "PVP:", fiiScraped?.pv
     segment,
     logoUrl,
     updatedAt: new Date().toISOString(),
+    fundamentals: stockScraped?.fundamentals ?? null,
     indicators,
     history,
     dividends,
