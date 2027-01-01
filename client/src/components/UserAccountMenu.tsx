@@ -64,9 +64,9 @@ export function UserAccountMenu({ showAppLink }: { showAppLink?: boolean }) {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 min-w-[220px] rounded-xl border border-surface-border bg-surface-raised py-1 shadow-xl shadow-black/40"
+          className="absolute right-0 z-50 mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-xl border border-surface-border bg-surface-raised py-1 shadow-xl shadow-black/40"
         >
-          <p className="border-b border-surface-border px-4 py-3 text-xs text-slate-500 sm:hidden">
+          <p className="border-b border-surface-border px-4 py-3 text-xs break-all text-slate-500 sm:hidden">
             {user.email}
           </p>
           {showAppLink ? (
@@ -79,14 +79,6 @@ export function UserAccountMenu({ showAppLink }: { showAppLink?: boolean }) {
               Meu painel
             </Link>
           ) : null}
-          <Link
-            role="menuitem"
-            href="/app?tab=assinatura"
-            onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-surface hover:text-ink"
-          >
-            Assinatura
-          </Link>
           <button
             type="button"
             role="menuitem"

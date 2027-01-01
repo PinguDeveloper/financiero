@@ -27,6 +27,22 @@ export function subscriptionPayload(
     | "createdAt"
   >
 ) {
+  // Cobrança desligada por enquanto. Para voltar a cobrar: COBRANCA_ATIVA=1.
+  if (process.env.COBRANCA_ATIVA !== "1") {
+    return {
+      status: "active" as SubscriptionStatus,
+      planLabel: "Acesso gratuito",
+      trialEndsAt: null,
+      subscriptionEndsAt: null,
+      accessStartedAt: null,
+      accessEndsAt: null,
+      hasAccess: true,
+      minutesLeft: null,
+      daysRemaining: null,
+      totalDays: null,
+    };
+  }
+
   const now = Date.now();
   const trialEnd = user.trialEndsAt?.getTime() ?? 0;
   const subEnd = user.subscriptionEndsAt?.getTime() ?? 0;

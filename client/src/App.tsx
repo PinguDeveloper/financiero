@@ -42,7 +42,6 @@ const NAV = [
   { id: "parcelas", label: "Parcelas", icon: "card" },
   { id: "investimentos", label: "Carteira", icon: "wallet" },
   { id: "alertas", label: "Alertas", icon: "bell" },
-  { id: "assinatura", label: "Conta", icon: "user" },
 ] as const;
 
 export default function App() {
@@ -112,7 +111,6 @@ function FinanceShell() {
     addSavingsBox,
     depositSavingsBox,
     removeSavingsBox,
-    saveSavingsGoal,
     loading,
     error,
   } = useFinance();
@@ -173,11 +171,11 @@ function FinanceShell() {
       </nav>
 
       <div className="mx-auto max-w-5xl px-4 pb-28 pt-5 sm:px-6 md:pb-10">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
-        <div className="flex flex-wrap items-center gap-2">
+      <header className="mb-6 flex flex-wrap items-center gap-2">
+        <h1 className="mr-auto font-display text-2xl font-bold text-ink">{title}</h1>
+        <div className="order-last flex w-full items-center justify-end gap-2 sm:order-none sm:w-auto">
           {tab === "dashboard" || tab === "gastos" ? (
-            <select aria-label="Mês de análise" value={effectiveMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="rounded-xl border border-surface-border bg-surface-raised px-3 py-2 text-sm text-ink">
+            <select aria-label="Mês de análise"  value={effectiveMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="mr-auto min-w-0 rounded-xl border border-surface-border bg-surface-raised px-3 py-2 text-sm text-ink sm:mr-0">
               {months.map((ym) => (
                 <option key={ym} value={ym}>
                   {formatMonthLabel(ym)}
@@ -190,7 +188,7 @@ function FinanceShell() {
               + Novo
             </button>
             {newOpen ? (
-              <div className="absolute left-0 z-40 mt-2 w-48 rounded-xl border border-surface-border bg-surface-raised p-1 shadow-lg sm:left-auto sm:right-0">
+              <div className="absolute right-0 z-40 mt-2 w-48 rounded-xl border border-surface-border bg-surface-raised p-1 shadow-lg">
                 {([["gastos", "Gasto ou receita"], ["parcelas", "Parcelamento"], ["investimentos", "Investimento"]] as const).map(([id, label]) => (
                   <button key={id} type="button" onClick={() => go(id)} className="block w-full rounded-lg px-3 py-2 text-left text-sm text-ink hover:bg-accent/10">
                     {label}
@@ -199,9 +197,9 @@ function FinanceShell() {
               </div>
             ) : null}
           </div>
-          <ThemeToggle />
-          <UserAccountMenu />
         </div>
+        <ThemeToggle />
+        <UserAccountMenu />
       </header>
 
       {showPaywall ? (
@@ -241,7 +239,7 @@ function FinanceShell() {
                   <ChartsSection filtered={filtered} investmentEntries={investmentEntries} selectedMonth={effectiveMonth} />
                   <TransactionTable rows={[...filtered].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5)} onRemove={removeTransaction} />
                   <MotionSection delay={0.05}>
-                    <SavingsBoxesPanel boxes={savingsBoxes} onAdd={addSavingsBox} onDeposit={depositSavingsBox} onRemove={removeSavingsBox} onSaveGoal={saveSavingsGoal} />
+                    <SavingsBoxesPanel boxes={savingsBoxes} onAdd={addSavingsBox} onDeposit={depositSavingsBox} onRemove={removeSavingsBox} />
                   </MotionSection>
                 </>
               )}

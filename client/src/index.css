@@ -38,3 +38,18 @@ body {
   }
 }
 
+
+/* Celular: nada vaza para os lados e o iPhone não dá zoom ao tocar num campo. */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    max-width: 100%;
+  }
+}
