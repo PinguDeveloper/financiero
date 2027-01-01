@@ -5,6 +5,8 @@ export type SerializedSavingsBox = {
   id: string;
   name: string;
   balance: number;
+  goal: number | null;
+  deadline: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -13,6 +15,8 @@ function map(row: {
   id: string;
   name: string;
   balance: unknown;
+  goal: unknown;
+  deadline: string | null;
   createdAt: Date;
   updatedAt: Date;
 }): SerializedSavingsBox {
@@ -20,6 +24,8 @@ function map(row: {
     id: row.id,
     name: row.name,
     balance: decimalToNumber(row.balance as never),
+    goal: row.goal == null ? null : decimalToNumber(row.goal as never),
+    deadline: row.deadline,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
@@ -40,7 +46,7 @@ export async function createSavingsBox(userId: string, input: { name: string; ba
 export async function updateSavingsBox(
   userId: string,
   id: string,
-  input: Partial<{ name: string; balance: number }>
+  input: Partial<{ name: string; balance: number; goal: number | null; deadline: string | null }>
 ) {
   const row = await prisma.savingsBox.findFirst({ where: { id, userId } });
   if (!row) return null;
@@ -48,6 +54,8 @@ export async function updateSavingsBox(
     await prisma.savingsBox.update({
       where: { id },
       data: {
+        ...(input.goal !== undefined ? { goal: input.goal } : {}),
+        ...(input.deadline !== undefined ? { deadline: input.deadline } : {}),
         ...(input.name != null ? { name: input.name.trim().slice(0, 120) } : {}),
         ...(input.balance != null ? { balance: input.balance } : {}),
       },

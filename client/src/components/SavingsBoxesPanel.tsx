@@ -1,3 +1,4 @@
+import { SavingsGoal } from "./SavingsGoal";
 import { parseDecimalBR } from "../lib/parseDecimal";
 import { maskMoney } from "../lib/masks";
 import { FormEvent, useState } from "react";
@@ -10,6 +11,7 @@ interface Props {
   onAdd: (input: { name: string; balance: number }) => Promise<void>;
   onDeposit: (id: string, amount: number) => Promise<void>;
   onRemove: (id: string) => Promise<void>;
+  onSaveGoal: (id: string, goal: number | null, deadline: string | null) => Promise<void>;
 }
 
 function parseAmount(raw: string): number | null {
@@ -17,7 +19,7 @@ function parseAmount(raw: string): number | null {
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
 }
 
-export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) {
+export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove, onSaveGoal }: Props) {
   const [name, setName] = useState("");
   const [balance, setBalance] = useState("");
   const [depositById, setDepositById] = useState<Record<string, string>>({});
@@ -79,6 +81,7 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove }: Props) 
                 Remover
               </button>
             </div>
+            <SavingsGoal box={box} onSave={onSaveGoal} />
             <div className="flex gap-2 border-t border-surface-border pt-3">
               <input
                 value={depositById[box.id] ?? ""}

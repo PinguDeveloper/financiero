@@ -330,9 +330,21 @@ router.post("/savings-boxes", async (req: Request, res: Response) => {
   res.status(201).json(await serializeState(userId));
 });
 
+const savingsPatchSchema = savingsSchema
+  .partial()
+  .extend({
+    goal: z.number().positive().finite().nullable().optional(),
+    deadline: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).nullable().optional(),
+  });
+
 router.patch("/savings-boxes/:id", async (req: Request, res: Response) => {
   const userId = req.userId!;
-  const updated = await updateSavingsBox(userId, req.params.id!, req.body);
+  const parsed = savingsPatchSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Dados inválidos" });
+    return;
+  }
+  const updated = await updateSavingsBox(userId, req.params.id!, parsed.data);
   if (!updated) {
     res.status(404).json({ error: "Não encontrado" });
     return;

@@ -56,6 +56,8 @@ export interface SavingsBox {
   id: string;
   name: string;
   balance: number;
+  goal?: number | null;
+  deadline?: string | null;
   createdAt: string;
   updatedAt: string;
 }

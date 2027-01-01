@@ -1,0 +1,1 @@
+ALTER TABLE "SavingsBox" ADD COLUMN "goal" DECIMAL(65,30), ADD COLUMN "deadline" TEXT;

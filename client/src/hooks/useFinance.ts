@@ -102,6 +102,11 @@ export function useFinance() {
     setState(await api.createSavingsBoxApi(input));
   }, []);
 
+  const saveSavingsGoal = useCallback(async (id: string, goal: number | null, deadline: string | null) => {
+    const body = JSON.stringify({ goal, deadline });
+    setState(await api.request<PersistedState>(`/api/savings-boxes/${encodeURIComponent(id)}`, { method: "PATCH", body }));
+  }, []);
+
   const removeSavingsBox = useCallback(async (id: string) => {
     setState(await api.deleteSavingsBoxApi(id));
   }, []);
@@ -189,6 +194,7 @@ export function useFinance() {
     addSavingsBox,
     depositSavingsBox,
     removeSavingsBox,
+    saveSavingsGoal,
     addPlannedExpense,
     togglePlannedExpense,
     removePlannedExpense,

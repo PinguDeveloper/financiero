@@ -84,6 +84,8 @@ model SavingsBox {
   userId    String
   name      String
   balance   Decimal  @default(0)
+  goal      Decimal?
+  deadline  String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

@@ -112,6 +112,7 @@ function FinanceShell() {
     addSavingsBox,
     depositSavingsBox,
     removeSavingsBox,
+    saveSavingsGoal,
     loading,
     error,
   } = useFinance();
@@ -240,7 +241,7 @@ function FinanceShell() {
                   <ChartsSection filtered={filtered} investmentEntries={investmentEntries} selectedMonth={effectiveMonth} />
                   <TransactionTable rows={[...filtered].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5)} onRemove={removeTransaction} />
                   <MotionSection delay={0.05}>
-                    <SavingsBoxesPanel boxes={savingsBoxes} onAdd={addSavingsBox} onDeposit={depositSavingsBox} onRemove={removeSavingsBox} />
+                    <SavingsBoxesPanel boxes={savingsBoxes} onAdd={addSavingsBox} onDeposit={depositSavingsBox} onRemove={removeSavingsBox} onSaveGoal={saveSavingsGoal} />
                   </MotionSection>
                 </>
               )}
