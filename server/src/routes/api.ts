@@ -317,6 +317,8 @@ router.delete("/investments/:id", async (req: Request, res: Response) => {
 const savingsSchema = z.object({
   name: z.string().min(1).max(120),
   balance: z.number().nonnegative().finite().optional(),
+  goal: z.number().positive().finite().nullable().optional(),
+  deadline: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/).nullable().optional(),
 });
 
 router.post("/savings-boxes", async (req: Request, res: Response) => {
@@ -330,12 +332,7 @@ router.post("/savings-boxes", async (req: Request, res: Response) => {
   res.status(201).json(await serializeState(userId));
 });
 
-const savingsPatchSchema = savingsSchema
-  .partial()
-  .extend({
-    goal: z.number().positive().finite().nullable().optional(),
-    deadline: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).nullable().optional(),
-  });
+const savingsPatchSchema = savingsSchema.partial();
 
 router.patch("/savings-boxes/:id", async (req: Request, res: Response) => {
   const userId = req.userId!;

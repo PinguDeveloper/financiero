@@ -8,7 +8,7 @@ import { MotionCard } from "../lib/motion";
 
 interface Props {
   boxes: SavingsBox[];
-  onAdd: (input: { name: string; balance: number }) => Promise<void>;
+  onAdd: (input: { name: string; balance: number; goal?: number | null; deadline?: string | null }) => Promise<void>;
   onDeposit: (id: string, amount: number) => Promise<void>;
   onRemove: (id: string) => Promise<void>;
   onSaveGoal: (id: string, goal: number | null, deadline: string | null) => Promise<void>;
@@ -22,15 +22,21 @@ function parseAmount(raw: string): number | null {
 export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove, onSaveGoal }: Props) {
   const [name, setName] = useState("");
   const [balance, setBalance] = useState("");
+  const [goal, setGoal] = useState("");
+  const [deadline, setDeadline] = useState("");
   const [depositById, setDepositById] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
   const total = boxes.reduce((s, b) => s + b.balance, 0);
 
   async function handleAdd(e: FormEvent) {
     e.preventDefault();
-    const n = parseAmount(balance);
-    if (!name.trim() || n == null) return;
-    await onAdd({ name: name.trim(), balance: n });
+    // Saldo em branco começa em zero, para quem ainda vai juntar.
+    const n = balance ? (parseAmount(balance) ?? 0) : 0;
+    if (!name.trim()) return;
+    const target = parseAmount(goal);
+    await onAdd({ name: name.trim(), balance: n, goal: target, deadline: target && deadline ? deadline : null });
+    setGoal("");
+    setDeadline("");
     setName("");
     setBalance("");
   }
@@ -119,6 +125,20 @@ export function SavingsBoxesPanel({ boxes, onAdd, onDeposit, onRemove, onSaveGoa
           inputMode="decimal"
           className="w-36 rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-ink"
         />
+        <input
+          aria-label="Meta"
+          value={goal}
+          onChange={(e) => setGoal(maskMoney(e.target.value))}
+          placeholder="Meta (R$, opcional)"
+          inputMode="decimal"
+          className="w-44 rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-ink"
+        />
+        {goal ? (
+          <label className="flex items-center gap-2 text-xs text-slate-400">
+            Até quando (opcional)
+            <input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} className="rounded-xl border border-surface-border bg-surface px-3 py-2 text-sm text-ink" />
+          </label>
+        ) : null}
         <button
           type="submit"
           className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent/85"

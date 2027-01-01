@@ -35,10 +35,10 @@ export async function listSavingsBoxes(userId: string) {
   return (await prisma.savingsBox.findMany({ where: { userId }, orderBy: { name: "asc" } })).map(map);
 }
 
-export async function createSavingsBox(userId: string, input: { name: string; balance?: number }) {
+export async function createSavingsBox(userId: string, input: { name: string; balance?: number; goal?: number | null; deadline?: string | null }) {
   return map(
     await prisma.savingsBox.create({
-      data: { userId, name: input.name.trim().slice(0, 120), balance: input.balance ?? 0 },
+      data: { userId, name: input.name.trim().slice(0, 120), balance: input.balance ?? 0, goal: input.goal ?? null, deadline: input.deadline ?? null },
     })
   );
 }

@@ -98,7 +98,7 @@ export function useFinance() {
     setState(next);
   }, []);
 
-  const addSavingsBox = useCallback(async (input: { name: string; balance: number }) => {
+  const addSavingsBox = useCallback(async (input: { name: string; balance: number; goal?: number | null; deadline?: string | null }) => {
     setState(await api.createSavingsBoxApi(input));
   }, []);
 

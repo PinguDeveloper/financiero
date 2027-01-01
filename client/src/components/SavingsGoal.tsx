@@ -38,7 +38,8 @@ export function SavingsGoal({
 
   function open() {
     setGoalStr(goal ? maskMoney(goal.toFixed(2)) : "");
-    setDeadline(box.deadline ?? "");
+    // Metas antigas guardavam só mês e ano.
+    setDeadline(box.deadline?.length === 7 ? `${box.deadline}-01` : (box.deadline ?? ""));
     setError("");
     setEditing(true);
   }
@@ -63,7 +64,7 @@ export function SavingsGoal({
         </label>
         <label className="grid gap-1">
           Até quando (opcional)
-          <input type="month" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={field} />
+          <input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={field} />
         </label>
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={!parsed} onClick={() => void save(parsed, deadline || null)} className="rounded-lg bg-accent px-3 py-2 font-semibold text-white disabled:opacity-50">Salvar meta</button>
@@ -88,6 +89,7 @@ export function SavingsGoal({
       <div className="flex justify-between gap-2">
         <span>
           <b className="text-base text-ink">{percent}%</b> de {formatBRL(goal)}
+          {box.deadline ? ` até ${box.deadline.split("-").reverse().join("/")}` : ""}
         </span>
         <button type="button" onClick={open} className="text-accent">Editar meta</button>
       </div>

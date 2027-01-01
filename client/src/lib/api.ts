@@ -285,7 +285,7 @@ export async function removeWatchlistTicker(ticker: string): Promise<{ ok: boole
   return request(`/api/watchlist/${encodeURIComponent(ticker)}`, { method: "DELETE" });
 }
 
-export async function createSavingsBoxApi(input: { name: string; balance: number }) {
+export async function createSavingsBoxApi(input: { name: string; balance: number; goal?: number | null; deadline?: string | null }) {
   return request<PersistedState>("/api/savings-boxes", {
     method: "POST",
     body: JSON.stringify(input),

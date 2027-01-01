@@ -47,15 +47,28 @@ function Meta() {
   const [goal, setGoal] = useState(6000);
   const [monthly, setMonthly] = useState(400);
   const months = Math.ceil(goal / monthly);
+  const [picked, setPicked] = useState<number | null>(null);
+  // No máximo 36 colunas, para dar para tocar no celular; a última é sempre o mês final.
+  const count = Math.min(months, 36);
+  const bars = Array.from({ length: count }, (_, i) => Math.ceil(((i + 1) * months) / count));
+  const month = picked && bars.includes(picked) ? picked : months;
   return (
     <div className="space-y-5">
       <Slider label="Quero juntar" value={goal} min={500} max={50000} step={500} onChange={setGoal} />
       <Slider label="Guardando por mês" value={monthly} min={50} max={3000} step={50} onChange={setMonthly} />
       <p className="text-center text-slate-400"><b className="font-display text-5xl text-accent">{months}</b> {months === 1 ? "mês" : "meses"} para chegar lá</p>
-      <div className="flex h-24 items-end gap-px">
-        {Array.from({ length: Math.min(months, 60) }, (_, i) => (
-          <span key={i} className="flex-1 rounded-t bg-accent transition-all" style={{ height: `${((i + 1) / Math.min(months, 60)) * 100}%`, opacity: 0.35 + (0.65 * (i + 1)) / Math.min(months, 60) }} />
-        ))}
+      <div>
+        <p aria-live="polite" className="mb-2 text-center text-sm text-slate-400">
+          Mês {month}: você terá <b className="text-lg tabular-nums text-ink">{brl(Math.min(month * monthly, goal))}</b>
+        </p>
+        <div className="flex h-28 gap-px" onMouseLeave={() => setPicked(null)}>
+          {bars.map((m) => (
+            <button key={m} type="button" aria-label={`Mês ${m}: ${brl(Math.min(m * monthly, goal))}`} onMouseEnter={() => setPicked(m)} onFocus={() => setPicked(m)} onClick={() => setPicked(m)} className="flex h-full flex-1 items-end">
+              <span className={`w-full rounded-t transition-all ${m === month ? "bg-accent" : "bg-accent/40"}`} style={{ height: `${(Math.min(m * monthly, goal) / goal) * 100}%` }} />
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-center text-xs text-slate-500">Passe o mouse ou toque numa coluna.</p>
       </div>
       <p className="text-center text-xs text-slate-500">Simulação simples, sem rendimentos.</p>
     </div>
